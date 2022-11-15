@@ -21,7 +21,7 @@ Welcome to the Instagram-Candid feature list!
 * Delete media
 
 ## Follower:
-G* et all Followers from a user id
+* Get all Followers from a user id
 * Get all following from a user id
 * Follow a user
 * Unfollow a user
