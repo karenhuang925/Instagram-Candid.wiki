@@ -17,7 +17,7 @@ Welcome to the Instagram-Candid feature list!
 
 ## Media:
 * Add Media to a Post based on the Post's id
-* Edit media 
+* #Edit media 
 * Delete media
 
 ## Follower:
