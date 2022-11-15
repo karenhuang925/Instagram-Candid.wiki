@@ -16,7 +16,7 @@ Welcome to the Instagram-Candid feature list!
 * Delete post
 
 ## Media:
-Ad* d Media to a Post based on the Post's id
+* Add Media to a Post based on the Post's id
 * Edit media 
 * Delete media
 
