@@ -34,7 +34,7 @@ Welcome to the Instagram-Candid feature list!
 
 ## Comment:
 * Get all comments by post id
-* Add a comment under a post
+* Add a comment by post id
 * Edit a comment
 * Delete comment
 
