@@ -1,118 +1,82 @@
+
+![Screenshot 2022-11-14 at 9 55 30 PM](https://user-images.githubusercontent.com/92420431/201837655-5cd203b3-f371-4b54-801a-38ae0c952f6a.png)
+
+
 ### users
 |column name    | data type          | constraints  |
 | ------------- |:-------------:| -----:|
 | id    | int | primary key, auto increment|
-| first name | varchar(30) | not null |
-| profile_name | varchar(30) | not null |
-| username     | varchar(30)    |  not null, unique |
+| firstName | varchar(50) | not null |
+| lastName | varchar(50) | not null |
+| profileName | varchar(50) | not null, unique |
+| biography    | varchar(300)    |   |
+| email | varchar(50) | not null, unique|
 | hashedPassword | varbinary   |   not null |
-| email | varchar(320) | not null, unique|
-| previewImage | varchar(256)| |
+| previewImage | varchar(256)| not null |
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
+### posts
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| user_id   | int | not null <br /> FK(references: > users.id) |
+| caption   | varchar(300) | |
+| location   | varchar(100) | |
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
 
+### followers
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| user_id    | int | not null <br /> FK(references: > users.id)|
+| follows_user_id   | int | not null <br /> FK(references: > users.id)|
+| following_status   | boolean | not null, default true|
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
 
-Table Users {
-  id int [pk, increment] 
-  first_name varchar
-  last_name varchar
-  profile_name varchar
-  biography varchar
-  email varchar
-  password varchar
-  previewImage varchar
-  createdAt timestamp
-  updatedAt timestamp
-}
+### media
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| user_id    | int | not null <br /> FK(references: > users.id)|
+| post_id    | int | not null <br /> FK(references: > posts.id)|
+| media_file    | varchar(256) | not null|
+| type    | enum | not null|
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
 
+### comments
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| user_id    | int | not null <br /> FK(references: > users.id)|
+| post_id    | int | not null <br /> FK(references: > posts.id)|
+| comment    | varchar(300) | not null|
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
 
-Table Posts {
-  id int [PK, increment]
-  user_id int
-  caption varchar
-  location varchar
-  createdAt timestamp
-  updatedAt timestamp
-  }
+### replies
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| user_id    | int | not null <br /> FK(references: > users.id)|
+| comment_id    | int | not null <br /> FK(references: > comments.id)|
+| reply    | varchar(300) | not null|
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
 
-
-Table Followers {
-  id int [PK, increment]
-  user_id int
-  follows_user_id int
-  following_status_status boolean
-  createdAt timestamp
-  updatedAt timestamp
-}
-
-
-Table Media {
-  id int [pk, increment]
-  user_id int
-  post_id int
-  media_file varchar
-  type enum
-  createdAt timestamp
-  updatedAt timestamp
-}
-
-
-Table Comments {
-  id int [pk, increment]
-  user_id int
-  post_id int
-  comment varchar
-  createdAt timestamp
-  updatedAt timestamp
-}
-
-
-Table Replies {
-  id int [pk, increment]
-  comment_id int
-  user_id int
-  reply varchar
-  createdAt timestamp
-  updatedAt timestamp
-}
-
-
-Table Likes {
-  id int [pk, increment]
-  user_id int
-  likeable_id int
-  likeable_type varchar
-  like_status boolean
-  createdAt timestamp
-  updatedAt timestamp
-}
-
-Ref: "Users"."id" < "Comments"."user_id"
-
-Ref: "Posts"."id" < "Comments"."post_id"
-
-Ref: "Users"."id" < "Posts"."user_id"
-
-Ref: "Users"."id" < "Followers"."user_id"
-
-Ref: "Users"."id" < "Followers"."follows_user_id"
-
-Ref: "Users"."id" < "Likes"."user_id"
-
-Ref: "Replies"."comment_id" > "Comments"."id"
-
-Ref: "Users"."id" < "Media"."user_id"
-
-Ref: "Users"."id" < "Replies"."user_id"
-
-Ref: "Likes"."likeable_id" < "Replies"."id"
-
-Ref: "Likes"."likeable_id" < "Posts"."id"
-
-Ref: "Likes"."likeable_id" < "Comments"."id"
-
-Ref: "Posts"."id" < "Media"."post_id"
+### like
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| user_id    | int | not null <br /> FK(references: > users.id)|
+| likeable_id    | int | not null <br /> FK(references: > posts.id) <br /> FK(references: > comments.id) <br /> FK(references: > replies.id)|
+| likeable_type    | varchar(50) | not null|
+| like_status    | boolean | not null, default true|
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
 
 
 
