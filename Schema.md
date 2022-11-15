@@ -1,3 +1,18 @@
+### users
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| first name | varchar(30) | not null |
+| profile_name | varchar(30) | not null |
+| username     | varchar(30)    |  not null, unique |
+| hashedPassword | varbinary   |   not null |
+| email | varchar(320) | not null, unique|
+| previewImage | varchar(256)| |
+|createdAt| datetime| now(), not null|
+|updatedAt| datetime| now(), not null|
+
+
+
 Table Users {
   id int [pk, increment] 
   first_name varchar
