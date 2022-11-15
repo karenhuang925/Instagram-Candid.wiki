@@ -40,6 +40,6 @@ Welcome to the Instagram-Candid feature list!
 
 ## Reply
 * Get all Replies by comment id
-* Add a Reply under a comment
+* Add a Reply by comment id
 * Edit a Reply
 * Delete Reply
