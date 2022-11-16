@@ -9,7 +9,7 @@
 | firstName | varchar(50) | not null |
 | lastName | varchar(50) | not null |
 | profileName | varchar(50) | not null, unique |
-| biography    | varchar(300)    |   |
+| biography    | varchar(256)    |   |
 | email | varchar(50) | not null, unique|
 | hashedPassword | varbinary   |   not null |
 | previewImage | varchar(256)| not null |
@@ -21,7 +21,7 @@
 | ------------- |:-------------:| -----:|
 | id    | int | primary key, auto increment|
 | user_id   | int | not null <br /> FK(references: > users.id) |
-| caption   | varchar(300) | |
+| caption   | varchar(256) | |
 | location   | varchar(100) | |
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
@@ -53,7 +53,7 @@
 | id    | int | primary key, auto increment|
 | user_id    | int | not null <br /> FK(references: > users.id)|
 | post_id    | int | not null <br /> FK(references: > posts.id)|
-| comment    | varchar(300) | not null|
+| comment    | varchar(256) | not null|
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
@@ -63,7 +63,7 @@
 | id    | int | primary key, auto increment|
 | user_id    | int | not null <br /> FK(references: > users.id)|
 | comment_id    | int | not null <br /> FK(references: > comments.id)|
-| reply    | varchar(300) | not null|
+| reply    | varchar(256) | not null|
 |createdAt| datetime| now(), not null|
 |updatedAt| datetime| now(), not null|
 
