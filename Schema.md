@@ -33,8 +33,8 @@
 | user_id    | int | not null <br /> FK(references: > users.id)|
 | follows_user_id   | int | not null <br /> FK(references: > users.id)|
 | following_status   | boolean | not null, default true|
-|createdAt| datetime| now(), not null|
-|updatedAt| datetime| now(), not null|
+|created_at| datetime| now(), not null|
+|updated_at| datetime| now(), not null|
 
 ### media
 |column name    | data type          | constraints  |
