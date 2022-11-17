@@ -79,6 +79,49 @@ Returns the information about the current user that is logged in.
     }
     ```
 
+### Get the User details by user id
+
+Returns the all information about the user. 
+
+- Require Authentication: False
+- Request
+
+  - Method: GET
+  - URL: /api/users/:userid
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "id": 1,
+      "first_name": "John",
+      "last_name": "Smith",
+      "email": "john.smith@gmail.com",
+      "username": "JohnSmith",
+      "biography": "I'm really cool",
+      "preview_image": null,
+      "number_of_followers": 5,
+      "number_of_posts": 12,
+      "number_of_following": 10,
+      "posts": [
+         "id": 1,
+         "Media": [
+            {
+               "id": 1,
+               "type": "Image",
+               "mediaFile": "image url"
+            },
+         ],
+      ]
+    }
+    ```
+
 ### Log In a User
 
 Logs in a current user with valid credentials and returns the current user's
