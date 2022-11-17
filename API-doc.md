@@ -70,18 +70,18 @@ Returns the information about the current user that is logged in.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
+      "first_name": "John",
+      "last_name": "Smith",
       "email": "john.smith@gmail.com",
-      "profileName": "JohnSmith",
+      "username": "JohnSmith",
       "biography": "I'm really cool",
-      "previewImage": null
+      "preview_image": url
     }
     ```
 
 ### Get the User details by user id
 
-Returns the all information about the user. 
+Returns the information about the user. 
 
 - Require Authentication: False
 - Request
@@ -153,8 +153,8 @@ information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
+      "first_name": "John",
+      "last_name": "Smith",
       "email": "john.smith@gmail.com",
       "username": "JohnSmith",
       "token": ""
@@ -209,9 +209,9 @@ user's information.
 
     ```json
     {
-      "firstName": "John",
-      "lastName": "Smith",
-      "profileName": "JohnSmith",
+      "first_name": "John",
+      "last_name": "Smith",
+      "username": "JohnSmith",
       "email": "john.smith@gmail.com",
       "password": "secret password"
     }
@@ -227,9 +227,9 @@ user's information.
     ```json
     {
       "id": 1,
-      "firstName": "John",
-      "lastName": "Smith",
-      "profileName": "JohnSmith",
+      "first_name": "John",
+      "last_name": "Smith",
+      "username": "JohnSmith",
       "email": "john.smith@gmail.com",
       "token": ""
     }
@@ -264,7 +264,7 @@ user's information.
       "message": "User already exists",
       "statusCode": 403,
       "errors": {
-        "profileName": "User with that profile name already exists"
+        "username": "User with that username already exists"
       }
     }
     ```
@@ -282,9 +282,9 @@ user's information.
       "statusCode": 400,
       "errors": {
         "email": "Invalid email",
-        "profileName": "Profile name is required",
-        "firstName": "First Name is required",
-        "lastName": "Last Name is required"
+        "username": "Username is required",
+        "first_name": "First Name is required",
+        "last_name": "Last Name is required"
       }
     }
     ```
@@ -314,22 +314,22 @@ Returns all the posts.
       "Posts": [
         {
           "id": 1,
-          "userId": 1,
+          "user_id": 1,
           "caption": "Yesterday",
           "location": "San Francisco",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36"
         },
         "Media": [
         {
         "id": 1,
         "type": "Image",
-        "mediaFile": "image url"
+        "media_file": "image url"
         },
         {
         "id": 2,
         "type": "Video",
-        "mediaFile": "image url"
+        "media_file": "image url"
         }
         ]
       ]
@@ -359,27 +359,27 @@ Returns all the posts of the users that the current user follows.
       "Posts": [
         {
           "id": 1,
-          "userId": 1,
+          "user_id": 1,
           "caption": "Yesterday",
           "location": "San Francisco",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36",
           "Media": [
             {
               "id": 1,
               "type": "Image",
-              "mediaFile": "image url"
+              "media_file": "image url"
             },
             {
               "id": 2,
               "type": "Video",
-              "mediaFile": "image url"
+              "media_file": "image url"
             }
           ],
           "Owner": {
             "id": 1,
-            "profileName": "JohnSmith",
-            "previewImage": "image url"
+            "username": "JohnSmith",
+            "preview_image": "image url"
           }
         }
       ]
@@ -409,21 +409,21 @@ Returns all the posts created by the current user.
       "Posts": [
         {
           "id": 1,
-          "userId": 1,
+          "user_id": 1,
           "caption": "Yesterday",
           "location": "San Francisco",
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36",
           "Media": [
             {
               "id": 1,
               "type": "Image",
-              "mediaFile": "image url"
+              "media_file": "image url"
             },
             {
               "id": 2,
               "type": "Video",
-              "mediaFile": "image url"
+              "media_file": "image url"
             }
           ]
         }
@@ -452,27 +452,27 @@ Returns the details of a post specified by its id.
     ```json
     {
       "id": 1,
-      "userId": 1,
+      "user_id": 1,
       "caption": "Yesterday",
       "location": "San Francisco",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36",
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-19 20:39:36",
       "Media": [
         {
           "id": 1,
           "type": "Image",
-          "mediaFile": "image url"
+          "media_file": "image url"
         },
         {
           "id": 2,
           "type": "Video",
-          "mediaFile": "image url"
+          "media_file": "image url"
         }
       ],
       "Owner": {
         "id": 1,
-        "profileName": "JohnSmith",
-        "previewImage": "image url"
+        "username": "JohnSmith",
+        "preview_image": "image url"
       }
     }
     ```
@@ -521,11 +521,11 @@ Creates and returns a new post.
     ```json
     {
       "id": 1,
-      "userId": 1,
+      "user_id": 1,
       "caption": "Time",
       "location": "New York City",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-19 20:39:36"
     }
     ```
 
@@ -578,11 +578,11 @@ Updates and returns an existing post.
     ```json
     {
       "id": 1,
-      "userId": 1,
+      "user_id": 1,
       "caption": "Yesterday",
       "location": "San Francisco",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00"
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-20 20:00:00"
     }
     ```
 
@@ -683,11 +683,11 @@ Returns all the comments that belong to a post specified by id.
           "Comments": [
             {
               "id": 1,
-              "userId": 1,
-              "postId": 1,
+              "user_id": 1,
+              "post_id": 1,
               "comment": "I love this post!",
-              "createdAt": "2021-11-19 20:39:36",
-              "updatedAt": "2021-11-19 20:39:36",
+              "created_at": "2021-11-19 20:39:36",
+              "updated_at": "2021-11-19 20:39:36",
               "User": {
                 "id": 1,
                 "username": "JohnSmith"
@@ -696,11 +696,11 @@ Returns all the comments that belong to a post specified by id.
               "Replies": [
                 {
                 "id": 1,
-                "userId": 1,
-                "commentId": 1,
+                "user_id": 1,
+                "comment_id": 1,
                 "reply": "I love this comment!",
-                "createdAt": "2021-11-19 20:39:37",
-                "updatedAt": "2021-11-19 20:39:37",
+                "created_at": "2021-11-19 20:39:37",
+                "updated_at": "2021-11-19 20:39:37",
                 "User": {
                   "id": 1,
                   "username": "JohnSmith"
@@ -754,11 +754,11 @@ Create and return a new comment for a post specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "postId": 1,
+      "user_id": 1,
+      "post_id": 1,
       "comment": "I love this post!",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-19 20:39:36"
     }
     ```
 
@@ -823,11 +823,11 @@ Update and return an existing comment.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "postId": 1,
+      "user_id": 1,
+      "post_id": 1,
       "comment": "I love this post!",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00"
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-20 20:00:00"
     }
     ```
 
@@ -925,8 +925,8 @@ Returns the details of a follower specified by their id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "followsUserId": 2
+      "user_id": 1,
+      "follows_user_id": 2
     }
     ```
 
@@ -967,10 +967,10 @@ Returns all the followers following the specified user.
       "Followers": [
         {
           "id": 1,
-          "userId": 1,
-          "followsUserId": 2,
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36"
+          "user_id": 1,
+          "follows_user_id": 2,
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36"
         }
       ]
     }
@@ -1003,7 +1003,7 @@ Follow a user specified by id.
 
     ```json
     {
-      "followsUserId": 1
+      "follows_user_id": 1
     }
     ```
 
@@ -1016,8 +1016,8 @@ Follow a user specified by id.
 
     ```json
     {
-      "followsUserId": 1,
-      "followerStatus": true
+      "follows_user_id": 1,
+      "following_status": true
     }
     ```
 
@@ -1065,7 +1065,7 @@ Change the status of a follower of a user specified by id.
 
     ```json
     {
-      "followsUserId": 2
+      "follows_user_id": 2
     }
     ```
 
@@ -1079,9 +1079,9 @@ Change the status of a follower of a user specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "followsUserId": 2,
-      "followerStatus": false
+      "user_id": 1,
+      "follows_user_id": 2,
+      "following_status": false
     }
     ```
 
@@ -1144,7 +1144,7 @@ Create and return new media for a post specified by id.
 
     ```json
     {
-      "mediaFile": "url",
+      "media_file": "url",
       "type": "image"
     }
     ```
@@ -1159,11 +1159,11 @@ Create and return new media for a post specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "mediaFile": "url",
+      "user_id": 1,
+      "media_file": "url",
       "type": "image",
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1252,12 +1252,12 @@ Create and return new likes for a post specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "likeableId": 1,
-      "likeableType": "post",
-      "likeStatus": true,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "user_id": 1,
+      "likeable_id": 1,
+      "likeable_type": "post",
+      "like_status": true,
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1290,7 +1290,7 @@ Create and return new likes for a comment specified by id.
 
     ```json
     {
-      "likeableType": "comment"
+      "likeable_type": "comment"
     }
     ```
 
@@ -1304,12 +1304,12 @@ Create and return new likes for a comment specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "likeableId": 1,
-      "likeableType": "comment",
-      "likeStatus": true,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "user_id": 1,
+      "likeable_id": 1,
+      "likeable_type": "comment",
+      "like_status": true,
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1342,7 +1342,7 @@ Create and return new likes for a reply specified by id.
 
     ```json
     {
-      "likeableType": "reply"
+      "likeable_type": "reply"
     }
     ```
 
@@ -1356,12 +1356,12 @@ Create and return new likes for a reply specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "likeableId": 1,
-      "likeableType": "reply",
-      "likeStatus": true,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-19 20:39:36"
+      "user_id": 1,
+      "likeable_id": 1,
+      "likeable_type": "reply",
+      "like_status": true,
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1395,8 +1395,8 @@ Updates and returns an existing like.
 
     ```json
     {
-      "likeableId": 1,
-      "likeStatus": false
+      "likeable_id": 1,
+      "like_status": false
     }
     ```
 
@@ -1410,12 +1410,12 @@ Updates and returns an existing like.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "likeableId": 1,
-      "likeableType": "post",
-      "likeStatus": false,
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:00:00"
+      "user_id": 1,
+      "likeable_id": 1,
+      "likeable_type": "post",
+      "like_status": false,
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-20 20:00:00"
     }
     ```
 
@@ -1449,8 +1449,8 @@ Change the status of a like of a post specified by id.
 
     ```json
     {
-      "likeableId": 2,
-      "likeStatus": false
+      "likeable_id": 2,
+      "like_status": false
     }
     ```
 
@@ -1464,9 +1464,9 @@ Change the status of a like of a post specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "likeableId": 2,
-      "likeStatus": false
+      "user_id": 1,
+      "likeable_id": 2,
+      "like_status": false
     }
     ```
 
@@ -1532,8 +1532,8 @@ Change the status of a like of a comment specified by id.
 
     ```json
     {
-      "likeableId": 2,
-      "likeStatus": false
+      "likeable_id": 2,
+      "like_status": false
     }
     ```
 
@@ -1547,9 +1547,9 @@ Change the status of a like of a comment specified by id.
     ```json
     {
       "id": 1,
-      "userId": 1,
-      "likeableId": 2,
-      "likeStatus": false
+      "user_id": 1,
+      "likeable_id": 2,
+      "like_status": false
     }
     ```
 
@@ -1615,8 +1615,8 @@ Change the status of a like of a reply specified by id.
 
     ```json
     {
-      "likeableId": 2,
-      "likeStatus": false
+      "likeable_id": 2,
+      "like_status": false
     }
     ```
 
@@ -1631,8 +1631,8 @@ Change the status of a like of a reply specified by id.
     {
       "id": 1,
       "userId": 1,
-      "likeableId": 2,
-      "likeStatus": false
+      "likeable_id": 2,
+      "like_status": false
     }
     ```
 
@@ -1710,12 +1710,12 @@ Returns all the all replies under the comments.
           "comment_id": 1,
           "user_id":1,
           "reply": "@Abc thank you for your comments"
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36",
           "Owner": {
             "id": 1,
-            "profileName": "JohnSmith",
-            "previewImage": "image url"
+            "username": "JohnSmith",
+            "preview_image": "image url"
           }
         }
       ]
@@ -1753,12 +1753,12 @@ Creates and returns a new reply.
           "comment_id": 1,
           "user_id":1,
           "reply": "@Abc thank you for your comments"
-          "createdAt": "2021-11-19 20:39:36",
-          "updatedAt": "2021-11-19 20:39:36",
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36",
           "Owner": {
             "id": 1,
-            "profileName": "JohnSmith",
-            "previewImage": "image url"
+            "username": "JohnSmith",
+            "preview_image": "image url"
           }
     }
     ```
@@ -1810,10 +1810,10 @@ Updates and returns an existing reply.
     {
       "id": 1,
       "comment_id": 1,
-      "userId": 1,
+      "user_id": 1,
       "reply": "@Abc I love your comment"
-      "createdAt": "2021-11-19 20:39:36",
-      "updatedAt": "2021-11-20 20:40:40"
+      "created_at": "2021-11-19 20:39:36",
+      "updated_at": "2021-11-20 20:40:40"
     }
     ```
 
@@ -1915,12 +1915,12 @@ Return posts filtered by query parameters.
           "Posts": [
             {
               "id": 1,
-              "userId": 1,
-              "mediaId": 1,
+              "user_id": 1,
+              "media_id": 1,
               "caption": "Yesterday",
               "location": "San Francisco",
-              "createdAt": "2021-11-19 20:39:36",
-              "updatedAt": "2021-11-19 20:39:36",
+              "created_at": "2021-11-19 20:39:36",
+              "updated_at": "2021-11-19 20:39:36",
             }
           ],
           "page": 2,
