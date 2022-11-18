@@ -904,15 +904,15 @@ Delete an existing comment.
 
 ## FEATURE 3: FOLLOWERS FEATURE
 
-### Get details of a Follower from an id
+### Get all Followers from an user id
 
-Returns the details of a follower specified by their id.
+Returns all Followers for that user
 
 - Require Authentication: true
 - Request
 
   - Method: GET
-  - URL: /api/followers/:followerId
+  - URL: /api/users/:userId/followers
   - Body: none
 
 - Successful Response
@@ -924,9 +924,15 @@ Returns the details of a follower specified by their id.
 
     ```json
     {
-      "id": 1,
-      "user_id": 1,
-      "follows_user_id": 2
+      "Followers": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "follows_user_id": 2,
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36"
+        }
+      ]
     }
     ```
 
@@ -944,9 +950,9 @@ Returns the details of a follower specified by their id.
     }
     ```
 
-### Get all Followers of a User from an id
+### Get all Followering of a User from an user id
 
-Returns all the followers following the specified user.
+Returns all the user following the specified user.
 
 - Require Authentication: false
 - Request
