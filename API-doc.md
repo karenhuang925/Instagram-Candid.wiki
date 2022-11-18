@@ -1253,7 +1253,6 @@ Create and return new likes for a post specified by id.
     {
       "id": 1,
       "user_id": 1,
-      "likeable_id": 1,
       "likeable_type": "post",
       "like_status": true,
       "created_at": "2021-11-19 20:39:36",
@@ -1275,7 +1274,7 @@ Create and return new likes for a post specified by id.
     }
     ```
 
-### Add Likes to a Comment based on the Post's id
+### Add Likes to a Comment based on the comment's id
 
 Create and return new likes for a comment specified by id.
 
@@ -1305,7 +1304,6 @@ Create and return new likes for a comment specified by id.
     {
       "id": 1,
       "user_id": 1,
-      "likeable_id": 1,
       "likeable_type": "comment",
       "like_status": true,
       "created_at": "2021-11-19 20:39:36",
@@ -1357,7 +1355,6 @@ Create and return new likes for a reply specified by id.
     {
       "id": 1,
       "user_id": 1,
-      "likeable_id": 1,
       "likeable_type": "reply",
       "like_status": true,
       "created_at": "2021-11-19 20:39:36",
@@ -1379,7 +1376,7 @@ Create and return new likes for a reply specified by id.
     }
     ```
 
-### Edit a Like
+### Unlike
 
 Updates and returns an existing like.
 
@@ -1411,7 +1408,6 @@ Updates and returns an existing like.
     {
       "id": 1,
       "user_id": 1,
-      "likeable_id": 1,
       "likeable_type": "post",
       "like_status": false,
       "created_at": "2021-11-19 20:39:36",
@@ -1433,260 +1429,11 @@ Updates and returns an existing like.
     }
     ```
 
-### Unlike a Post based on the Post's id
-
-Change the status of a like of a post specified by id.
-
-- Require Authentication: true
-- Require proper Authorization: Current user must be a liker of the post
-- Request
-
-  - Method: PUT
-  - URL: /api/posts/:postId/likes/:likeId
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "likeable_id": 2,
-      "like_status": false
-    }
-    ```
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "id": 1,
-      "user_id": 1,
-      "likeable_id": 2,
-      "like_status": false
-    }
-    ```
-
-- Error response: Couldn't find a Post with the specified id
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "Post couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-- Error response: If changing the status and Current User is not the liker.
-
-  - Status Code: 403
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-        ```json
-        {
-          "message": "Current user must be the liker to unlike the post",
-          "statusCode": 403
-        }
-        ```
-
-    <!-- no relationship -->
-
-- Error response: If user is not a liker
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-        ```json
-        {
-          "message": "Current user is not a liker of the post",
-          "statusCode": 404
-        }
-        ```
-
-    <!-- wrong status -->
-
-### Unlike a Comment based on the Comment's id
-
-Change the status of a like of a comment specified by id.
-
-- Require Authentication: true
-- Require proper Authorization: Current user must be a liker of the comment
-- Request
-
-  - Method: PUT
-  - URL: /api/comments/:commentId/likes/:likeId
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "likeable_id": 2,
-      "like_status": false
-    }
-    ```
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "id": 1,
-      "user_id": 1,
-      "likeable_id": 2,
-      "like_status": false
-    }
-    ```
-
-- Error response: Couldn't find a Comment with the specified id
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "Comment couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-- Error response: If changing the status and Current User is not the liker.
-
-  - Status Code: 403
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-        ```json
-        {
-          "message": "Current user must be the liker to unlike the comment",
-          "statusCode": 403
-        }
-        ```
-
-    <!-- no relationship -->
-
-- Error response: If user is not a liker
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-        ```json
-        {
-          "message": "Current user is not a liker of the comment",
-          "statusCode": 404
-        }
-        ```
-
-    <!-- wrong status -->
-
-### Unlike a Reply based on the Reply's id
-
-Change the status of a like of a reply specified by id.
-
-- Require Authentication: true
-- Require proper Authorization: Current user must be a liker of the reply
-- Request
-
-  - Method: PUT
-  - URL: /api/replies/:replyId/likes/:likeId
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "likeable_id": 2,
-      "like_status": false
-    }
-    ```
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "id": 1,
-      "userId": 1,
-      "likeable_id": 2,
-      "like_status": false
-    }
-    ```
-
-- Error response: Couldn't find a Reply with the specified id
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "Reply couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-- Error response: If changing the status and Current User is not the liker.
-
-  - Status Code: 403
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-        ```json
-        {
-          "message": "Current user must be the liker to unlike the reply",
-          "statusCode": 403
-        }
-        ```
-
-    <!-- no relationship -->
-
-- Error response: If user is not a liker
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-        ```json
-        {
-          "message": "Current user is not a liker of the reply",
-          "statusCode": 404
-        }
-        ```
-
-    <!-- wrong status -->
-
 ## FEATURE 6: REPLIES
 
-### Get all replies under the comments
+### Get all replies under the comment
 
-Returns all the all replies under the comments.
+Returns all the all replies under the comment.
 
 - Require Authentication: false
 - Request
