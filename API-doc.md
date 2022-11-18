@@ -291,15 +291,15 @@ user's information.
 
 ## FEATURE 1: POSTS FEATURE
 
-### Get all Posts
+### Get all Posts by user id 
 
-Returns all the posts.
+Returns all the posts from a user.
 
 - Require Authentication: false
 - Request
 
   - Method: GET
-  - URL: /api/posts
+  - URL: /api/users/:userid/posts
   - Body: none
 
 - Successful Response
