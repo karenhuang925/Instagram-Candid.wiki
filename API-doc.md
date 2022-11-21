@@ -1140,6 +1140,7 @@ Change the status of a follower of a user specified by id.
 Create and return new media for a post specified by id.
 
 - Require Authentication: true
+- Require proper authorization: Post must belong to the current user
 - Request
 
   - Method: POST
