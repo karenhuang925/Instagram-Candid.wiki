@@ -936,7 +936,7 @@ Returns all Followers for that user
     }
     ```
 
-- Error response: Couldn't find a Follower with the specified id
+- Error response: Couldn't find a user with the specified id
 
   - Status Code: 404
   - Headers:
@@ -945,7 +945,7 @@ Returns all Followers for that user
 
     ```json
     {
-      "message": "Follower couldn't be found",
+      "message": "User couldn't be found",
       "statusCode": 404
     }
     ```
@@ -1229,6 +1229,54 @@ Deletes existing media.
     ```
 
 ## FEATURE 5: LIKES FEATURE
+
+### Get all likes by post Id
+
+Returns all likes for that post
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/posts/:postId/likes
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Likes": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "post_id": 1,
+          "like_status": true,
+          "created_at": "2021-11-19 20:39:36",
+          "updated_at": "2021-11-19 20:39:36"
+        }
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a post with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "Post couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
 
 ### Add Likes to a Post based on the Post's id
 
