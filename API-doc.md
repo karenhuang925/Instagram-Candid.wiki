@@ -1241,13 +1241,7 @@ Create and return new likes for a post specified by id.
   - URL: /api/posts/:postId/likes
   - Headers:
     - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "likeableType": "post"
-    }
-    ```
+  - Body: none
 
 - Successful Response
 
