@@ -1260,7 +1260,7 @@ Create and return new likes for a post specified by id.
     {
       "id": 1,
       "user_id": 1,
-      "likeable_type": "post",
+      "post_id": 1,
       "like_status": true,
       "created_at": "2021-11-19 20:39:36",
       "updated_at": "2021-11-19 20:39:36"
@@ -1281,108 +1281,6 @@ Create and return new likes for a post specified by id.
     }
     ```
 
-### Add Likes to a Comment based on the comment's id
-
-Create and return new likes for a comment specified by id.
-
-- Require Authentication: true
-- Request
-
-  - Method: POST
-  - URL: /api/comments/:commentId/likes
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "likeable_type": "comment"
-    }
-    ```
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "id": 1,
-      "user_id": 1,
-      "likeable_type": "comment",
-      "like_status": true,
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36"
-    }
-    ```
-
-- Error response: Couldn't find a Comment with the specified id
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "Comment couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
-### Add Likes to a Reply based on the Reply's id
-
-Create and return new likes for a reply specified by id.
-
-- Require Authentication: true
-- Request
-
-  - Method: POST
-  - URL: /api/replies/:replyId/likes
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "likeable_type": "reply"
-    }
-    ```
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "id": 1,
-      "user_id": 1,
-      "likeable_type": "reply",
-      "like_status": true,
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36"
-    }
-    ```
-
-- Error response: Couldn't find a Reply with the specified id
-
-  - Status Code: 404
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "Reply couldn't be found",
-      "statusCode": 404
-    }
-    ```
-
 ### Unlike
 
 Updates and returns an existing like.
@@ -1399,7 +1297,6 @@ Updates and returns an existing like.
 
     ```json
     {
-      "likeable_id": 1,
       "like_status": false
     }
     ```
@@ -1415,7 +1312,7 @@ Updates and returns an existing like.
     {
       "id": 1,
       "user_id": 1,
-      "likeable_type": "post",
+      "post_id": 1,
       "like_status": false,
       "created_at": "2021-11-19 20:39:36",
       "updated_at": "2021-11-20 20:00:00"
@@ -1431,7 +1328,7 @@ Updates and returns an existing like.
 
     ```json
     {
-      "message": "Likeable couldn't be found",
+      "message": "Like couldn't be found",
       "statusCode": 404
     }
     ```
