@@ -1004,7 +1004,7 @@ Returns all the user suggestion for the specified user.
 - Request
 
   - Method: GET
-  - URL: /api/users/:userId/followers/suggestions
+  - URL: /api/users/:userId/following/suggestions
   - Body: none
 
 - Successful Response
