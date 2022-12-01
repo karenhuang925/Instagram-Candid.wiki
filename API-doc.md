@@ -996,6 +996,53 @@ Returns all the user following the specified user.
     }
     ```
 
+### Get all follow suggestion of a User from an user id
+
+Returns all the user suggestion for the specified user.
+
+- Require Authentication: false
+- Request
+
+  - Method: GET
+  - URL: /api/users/:userId/followers/suggestions
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "Followers Suggestion": [
+        {
+          "id": 1,
+          "first_name": "John",
+          "last_name": "Smith",
+          "username": "JohnSmith",  
+          "preview_image": url,        
+        }
+      ]
+    }
+    ```
+
+- Error response: Couldn't find a User with the specified id
+
+  - Status Code: 404
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "message": "User couldn't be found",
+      "statusCode": 404
+    }
+    ```
+
+
 ### Follow a User based on the User's id
 
 Follow a user specified by id.
