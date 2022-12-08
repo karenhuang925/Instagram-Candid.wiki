@@ -22,14 +22,13 @@ Welcome to the Instagram-Candid feature list!
 ## Follower:
 * Get all Followers from a user id
 * Get all following from a user id
-* Follow a user
-* Unfollow a user
+* Follow a user (Create Follower)
+* Unfollow a user (Edit Follower)
 
 ## Like:
-* Like a post
-* Like a comment
-* Like a reply
-* Unlike 
+* Get all Likes by Post id
+* Like a post (Create Like)
+* Unlike a Post (Edit Like)
 
 ## Comment:
 * Get all comments by post id
