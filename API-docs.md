@@ -1288,14 +1288,15 @@ Create and return new media for a post specified by id.
   - Body:
 
     ```json
-    {
-      "id": 1,
-      "user_id": 1,
-      "media_file": "url",
-      "type": "image",
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36"
-    }
+{
+            'id': 2,
+            'user_id': 2,
+            'post_id': 2,
+            'media_file': "url",
+            'type': "image",
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
+        }
     ```
 
 - Error response: Couldn't find a Post with the specified id
@@ -1375,14 +1376,21 @@ Returns all likes for that post
     ```json
     {
       "Likes": [
-        {
-          "id": 1,
-          "user_id": 1,
-          "post_id": 1,
-          "like_status": true,
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36"
-        }
+            {
+                "id": 2,
+                "user_Id": 2,
+                "post_id": 2,
+                "like_status": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36",
+                "Owner": {
+                    "id": 2,
+                    "username": "John",
+                    "first_name": "John",
+                    "last_name": "Smith",
+                    "previewImage": "url"
+                }
+            }
       ]
     }
     ```
@@ -1485,7 +1493,7 @@ Updates and returns an existing like.
     }
     ```
 
-- Error response: Couldn't find a Likeable with the specified id
+- Error response: Couldn't find a Post with the specified id
 
   - Status Code: 404
   - Headers:
