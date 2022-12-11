@@ -8,6 +8,13 @@ Welcome to the Instagram-Candid feature list!
 * User log out
 * Demo user log in
 
+## Follower:
+* Get all followers of a user from the user id
+* Get all following by user id
+* Get follow suggestions by user id (unfollowed users)
+* Follow a user (create a following)
+* Unfollow a user (edit a following)
+
 ## Post:
 * Get all posts
 * Get all posts created by the current user
@@ -21,13 +28,6 @@ Welcome to the Instagram-Candid feature list!
 ## Media:
 * Add media to a post based on the post's id
 * Delete media based on the media id
-
-## Follower:
-* Get all followers of a user from the user id
-* Get all following by user id
-* Get follow suggestions by user id (unfollowed users)
-* Follow a user (create a following)
-* Unfollow a user (edit a following)
 
 ## Like:
 * Get all likes by post id
