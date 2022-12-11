@@ -57,7 +57,7 @@ Returns the information about the current user that is logged in.
 - Request
 
   - Method: GET
-  - URL: /api/users/current
+  - URL: /api/users/session
   - Body: none
 
 - Successful Response
@@ -72,10 +72,10 @@ Returns the information about the current user that is logged in.
       "id": 1,
       "first_name": "John",
       "last_name": "Smith",
-      "email": "john.smith@gmail.com",
       "username": "JohnSmith",
+      "email": "john.smith@gmail.com",
       "biography": "I'm really cool",
-      "preview_image": url
+      "preview_image": "url"
     }
     ```
 
@@ -98,27 +98,14 @@ Returns the information about the user.
   - Body:
 
     ```json
-    {
+        {
       "id": 1,
       "first_name": "John",
       "last_name": "Smith",
-      "email": "john.smith@gmail.com",
       "username": "JohnSmith",
+      "email": "john.smith@gmail.com",
       "biography": "I'm really cool",
-      "preview_image": null,
-      "number_of_followers": 5,
-      "number_of_posts": 12,
-      "number_of_following": 10,
-      "posts": [
-         "id": 1,
-         "Media": [
-            {
-               "id": 1,
-               "type": "Image",
-               "mediaFile": "image url"
-            },
-         ],
-      ]
+      "preview_image": "url"
     }
     ```
 
@@ -131,7 +118,7 @@ information.
 - Request
 
   - Method: POST
-  - URL: /api/login
+  - URL: /api/users/login
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -155,9 +142,10 @@ information.
       "id": 1,
       "first_name": "John",
       "last_name": "Smith",
-      "email": "john.smith@gmail.com",
       "username": "JohnSmith",
-      "token": ""
+      "email": "john.smith@gmail.com",
+      "biography": "I'm really cool",
+      "preview_image": "url"
     }
     ```
 
@@ -170,7 +158,7 @@ information.
 
     ```json
     {
-      "message": "Invalid credentials",
+      "message": "Invalid credential",
       "statusCode": 401
     }
     ```
@@ -185,7 +173,7 @@ information.
     ```json
     {
       "message": "Validation error",
-      "statusCode": 400,
+      "statusCode": 401,
       "errors": {
         "credential": "Email or username is required",
         "password": "Password is required"
@@ -209,11 +197,13 @@ user's information.
 
     ```json
     {
+      "id": 1,
       "first_name": "John",
       "last_name": "Smith",
       "username": "JohnSmith",
       "email": "john.smith@gmail.com",
-      "password": "secret password"
+      "biography": "I'm really cool",
+      "preview_image": "url"
     }
     ```
 
@@ -231,7 +221,8 @@ user's information.
       "last_name": "Smith",
       "username": "JohnSmith",
       "email": "john.smith@gmail.com",
-      "token": ""
+      "biography": "I'm really cool",
+      "preview_image": "url"
     }
     ```
 
@@ -313,27 +304,37 @@ Returns all the posts from a user.
     {
       "Posts": [
         {
-          "id": 1,
-          "user_id": 1,
-          "caption": "Yesterday",
-          "location": "San Francisco",
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36"
-        },
-        "Media": [
-        {
-        "id": 1,
-        "type": "Image",
-        "media_file": "image url"
-        },
-        {
-        "id": 2,
-        "type": "Video",
-        "media_file": "image url"
-        }
-        ]
-      ]
-    }
+                "id": 2,
+                "userId": 2,
+                "caption": "caption 2",
+                "location": "Dominican Republic",
+                "likes": 2,
+                "comments": 2,
+                "likeStatus": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36",
+                "Likes" : [{
+            'id': 1,
+            'user_id': 2,
+            'post_id': 2,
+            'like_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
+        }],
+                "Media" :[
+                    {
+                        "id": 1,
+                        "user_id": 2,
+                        "media_file": "test",
+                        "type": "image"
+                    }
+                ],
+                "Owner": {
+                    "id": 2,
+                    "username": "John",
+                    "previewImage": "url"
+                }
+            }
     ```
 
 ### Get all Posts of Users Followed by Current User
@@ -344,7 +345,7 @@ Returns all the posts of the users that the current user follows.
 - Request
 
   - Method: GET
-  - URL: /api/users/current/followers/posts
+  - URL: /api/users/current/following/posts
   - Body: none
 
 - Successful Response
@@ -358,32 +359,37 @@ Returns all the posts of the users that the current user follows.
     {
       "Posts": [
         {
-          "id": 1,
-          "user_id": 1,
-          "caption": "Yesterday",
-          "location": "San Francisco",
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36",
-          "Media": [
-            {
-              "id": 1,
-              "type": "Image",
-              "media_file": "image url"
-            },
-            {
-              "id": 2,
-              "type": "Video",
-              "media_file": "image url"
+                "id": 2,
+                "userId": 2,
+                "caption": "caption 2",
+                "location": "Dominican Republic",
+                "likes": 2,
+                "comments": 2,
+                "likeStatus": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36",
+                "Likes" : [{
+            'id': 1,
+            'user_id': 2,
+            'post_id': 2,
+            'like_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
+        }],
+                "Media" :[
+                    {
+                        "id": 1,
+                        "user_id": 2,
+                        "media_file": "test",
+                        "type": "image"
+                    }
+                ],
+                "Owner": {
+                    "id": 2,
+                    "username": "John",
+                    "previewImage": "url"
+                }
             }
-          ],
-          "Owner": {
-            "id": 1,
-            "username": "JohnSmith",
-            "preview_image": "image url"
-          }
-        }
-      ]
-    }
     ```
 
 ### Get all Posts created by the Current User
@@ -408,27 +414,37 @@ Returns all the posts created by the current user.
     {
       "Posts": [
         {
-          "id": 1,
-          "user_id": 1,
-          "caption": "Yesterday",
-          "location": "San Francisco",
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36",
-          "Media": [
-            {
-              "id": 1,
-              "type": "Image",
-              "media_file": "image url"
-            },
-            {
-              "id": 2,
-              "type": "Video",
-              "media_file": "image url"
+                "id": 2,
+                "userId": 2,
+                "caption": "caption 2",
+                "location": "Dominican Republic",
+                "likes": 2,
+                "comments": 2,
+                "likeStatus": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36",
+                "Likes" : [{
+            'id': 1,
+            'user_id': 2,
+            'post_id': 2,
+            'like_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
+        }],
+                "Media" :[
+                    {
+                        "id": 1,
+                        "user_id": 2,
+                        "media_file": "test",
+                        "type": "image"
+                    }
+                ],
+                "Owner": {
+                    "id": 2,
+                    "username": "John",
+                    "previewImage": "url"
+                }
             }
-          ]
-        }
-      ]
-    }
     ```
 
 ### Get details of a Post from an id
@@ -451,29 +467,36 @@ Returns the details of a post specified by its id.
 
     ```json
     {
-      "id": 1,
-      "user_id": 1,
-      "caption": "Yesterday",
-      "location": "San Francisco",
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36",
-      "Media": [
-        {
-          "id": 1,
-          "type": "Image",
-          "media_file": "image url"
-        },
-        {
-          "id": 2,
-          "type": "Video",
-          "media_file": "image url"
+      "id": 2,
+        "userId": 2,
+        "caption": "caption 2",
+        "location": "Dominican Republic",
+        "likes": 2,
+        "comments": 2,
+        "likeStatus": true,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36",
+        "Likes" : [{
+            'id': 1,
+            'user_id': 2,
+            'post_id': 2,
+            'like_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
+        }],
+        "Media" : [
+            {
+                "id": 1,
+                "user_id": 2,
+                "media_file": "test",
+                "type": "image"
+            }
+        ],
+        "Owner": {
+            "id": 2,
+            "username": "John",
+            "previewImage": "url"
         }
-      ],
-      "Owner": {
-        "id": 1,
-        "username": "JohnSmith",
-        "preview_image": "image url"
-      }
     }
     ```
 
@@ -520,12 +543,36 @@ Creates and returns a new post.
 
     ```json
     {
-      "id": 1,
-      "user_id": 1,
-      "caption": "Time",
-      "location": "New York City",
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36"
+        "id": 2,
+        "userId": 2,
+        "caption": "caption 2",
+        "location": "Dominican Republic",
+        "likes": 2,
+        "comments": 2,
+        "likeStatus": true,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36",
+        "Likes" : [{
+            'id': 1,
+            'user_id': 2,
+            'post_id': 2,
+            'like_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
+        }],
+        "Media" : [
+            {
+                "id": 1,
+                "user_id": 2,
+                "media_file": "test",
+                "type": "image"
+            }
+                ],
+        "Owner": {
+            "id": 2,
+            "username": "John",
+            "previewImage": "url"
+        }
     }
     ```
 
@@ -576,13 +623,37 @@ Updates and returns an existing post.
   - Body:
 
     ```json
-    {
-      "id": 1,
-      "user_id": 1,
-      "caption": "Yesterday",
-      "location": "San Francisco",
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-20 20:00:00"
+{
+        "id": 2,
+        "userId": 2,
+        "caption": "caption 2",
+        "location": "Dominican Republic",
+        "likes": 2,
+        "comments": 2,
+        "likeStatus": true,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36",
+        "Likes" : [{
+            'id': 1,
+            'user_id': 2,
+            'post_id': 2,
+            'like_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
+        }],
+        "Media" : [
+            {
+                "id": 1,
+                "user_id": 2,
+                "media_file": "test",
+                "type": "image"
+            }
+                ],
+        "Owner": {
+            "id": 2,
+            "username": "John",
+            "previewImage": "url"
+        }
     }
     ```
 
@@ -682,31 +753,18 @@ Returns all the comments that belong to a post specified by id.
         {
           "Comments": [
             {
-              "id": 1,
-              "user_id": 1,
-              "post_id": 1,
-              "comment": "I love this post!",
-              "created_at": "2021-11-19 20:39:36",
-              "updated_at": "2021-11-19 20:39:36",
-              "User": {
-                "id": 1,
-                "username": "JohnSmith"
-              },
-              //likes
-              "Replies": [
-                {
-                "id": 1,
-                "user_id": 1,
-                "comment_id": 1,
-                "reply": "I love this comment!",
-                "created_at": "2021-11-19 20:39:37",
-                "updated_at": "2021-11-19 20:39:37",
-                "User": {
-                  "id": 1,
-                  "username": "JohnSmith"
-                  }
-              ]
+            "id": 2,
+            "user_id": 2,
+            "comment": "comment 1",
+            "created_at": "2021-11-19 20:39:36",
+            "updated_at": "2021-11-19 20:39:36",
+            "numOfReplies": 2,
+            "Owner": {
+                "id": 2,
+                "username": "John",
+                "preview_image": "url"
             }
+        }
           ]
         }
         ```
@@ -720,7 +778,7 @@ Returns all the comments that belong to a post specified by id.
 
     ```json
     {
-      "message": "Post couldn't be found",
+      "message": "Post not found",
       "statusCode": 404
     }
     ```
@@ -752,14 +810,19 @@ Create and return a new comment for a post specified by id.
   - Body:
 
     ```json
-    {
-      "id": 1,
-      "user_id": 1,
-      "post_id": 1,
-      "comment": "I love this post!",
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36"
-    }
+            {
+            "id": 2,
+            "user_id": 2,
+            "comment": "comment 1",
+            "created_at": "2021-11-19 20:39:36",
+            "updated_at": "2021-11-19 20:39:36",
+            "numOfReplies": 2,
+            "Owner": {
+                "id": 2,
+                "username": "John",
+                "preview_image": "url"
+            }
+        }
     ```
 
 - Error Response: Body validation errors
@@ -788,7 +851,7 @@ Create and return a new comment for a post specified by id.
 
     ```json
     {
-      "message": "Post couldn't be found",
+      "message": "Post not found",
       "statusCode": 404
     }
     ```
@@ -821,14 +884,19 @@ Update and return an existing comment.
   - Body:
 
     ```json
-    {
-      "id": 1,
-      "user_id": 1,
-      "post_id": 1,
-      "comment": "I love this post!",
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-20 20:00:00"
-    }
+            {
+            "id": 2,
+            "user_id": 2,
+            "comment": "comment 1",
+            "created_at": "2021-11-19 20:39:36",
+            "updated_at": "2021-11-19 20:39:36",
+            "numOfReplies": 2,
+            "Owner": {
+                "id": 2,
+                "username": "John",
+                "preview_image": "url"
+            }
+        }
     ```
 
 - Error Response: Body validation errors
