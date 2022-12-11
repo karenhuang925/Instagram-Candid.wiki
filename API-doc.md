@@ -623,7 +623,7 @@ Updates and returns an existing post.
   - Body:
 
     ```json
-{
+    {
         "id": 2,
         "userId": 2,
         "caption": "caption 2",
@@ -993,12 +993,13 @@ Returns all Followers for that user
     ```json
     {
       "Followers": [
-        {
-          "id": 1,
-          "user_id": 1,
-          "follows_user_id": 2,
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36"
+{
+            'id': 2,
+            'user_id': 2,
+            'follows_user_id': 3,
+            'following_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
         }
       ]
     }
@@ -1018,7 +1019,7 @@ Returns all Followers for that user
     }
     ```
 
-### Get all Followering of a User from an user id
+### Get all Following of a User from a user id
 
 Returns all the user following the specified user.
 
@@ -1040,11 +1041,12 @@ Returns all the user following the specified user.
     {
       "Followers": [
         {
-          "id": 1,
-          "user_id": 1,
-          "follows_user_id": 2,
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36"
+            'id': 2,
+            'user_id': 2,
+            'follows_user_id': 3,
+            'following_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"
         }
       ]
     }
@@ -1064,11 +1066,11 @@ Returns all the user following the specified user.
     }
     ```
 
-### Get all follow suggestion of a User from an user id
+### Get all follow suggestions of a User from a user id
 
-Returns all the user suggestion for the specified user.
+Returns all the follower suggestions for the specified user.
 
-- Require Authentication: false
+- Require Authentication: true
 - Request
 
   - Method: GET
@@ -1086,11 +1088,12 @@ Returns all the user suggestion for the specified user.
     {
       "Followers Suggestion": [
         {
-          "id": 1,
-          "first_name": "John",
-          "last_name": "Smith",
-          "username": "JohnSmith",  
-          "preview_image": url,        
+            'id': 2,
+            'user_id': 2,
+            'follows_user_id': 3,
+            'following_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36"      
         }
       ]
     }
@@ -1137,8 +1140,12 @@ Follow a user specified by id.
 
     ```json
     {
-      "follows_user_id": 1,
-      "following_status": true
+            'id': 2,
+            'user_id': 2,
+            'follows_user_id': 3,
+            'following_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36" 
     }
     ```
 
@@ -1179,7 +1186,7 @@ Change the status of a follower of a user specified by id.
 - Request
 
   - Method: PUT
-  - URL: /api/users/:userId/followers/:followerId
+  - URL: /api/users/:userId/followers
   - Headers:
     - Content-Type: application/json
   - Body:
@@ -1199,10 +1206,12 @@ Change the status of a follower of a user specified by id.
 
     ```json
     {
-      "id": 1,
-      "user_id": 1,
-      "follows_user_id": 2,
-      "following_status": false
+            'id': 2,
+            'user_id': 2,
+            'follows_user_id': 3,
+            'following_status': true,
+            'created_at': "2021-11-19 20:39:36",
+            'updated_at': "2021-11-19 20:39:36" 
     }
     ```
 
