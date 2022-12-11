@@ -1,43 +1,45 @@
 Welcome to the Instagram-Candid feature list!
 
 ## User:
-* Get the Current User 
-* Get user details from a user id
-* User Log In 
-* User Sign Up
-* Demo user login
+* Get the current user 
+* Get details of a user from the user id
+* User sign up
+* User log in
+* User log out
+* Demo user log in
 
 ## Post:
-* Get all posts from the following users
+* Get all posts
+* Get all posts created by the current user
 * Get all posts by user id
-* Get post details by post id		
-* Create post		
-* Edit post		
-* Delete post
+* Get all posts of users followed by the current user
+* Get details of a post from the post id	
+* Create a post		
+* Edit a post		
+* Delete a post
 
 ## Media:
-* Add Media to a Post based on the Post's id
-* Delete media
+* Add media to a post based on the post's id
+* Delete media based on the media id
 
 ## Follower:
-* Get all Followers from a user id
-* Get all following from a user id
-* Follow a user (Create Follower)
-* Unfollow a user (Edit Follower)
+* Get all followers of a user from the user id
+* Get all following by user id
+* Get follow suggestions by user id (unfollowed users)
+* Follow a user (create a following)
+* Unfollow a user (edit a following)
 
 ## Like:
-* Get all Likes by Post id
-* Like a post (Create Like)
-* Unlike a Post (Edit Like)
+* Get all likes by post id
+* Like a post (create a like)
+* Unlike a post (edit a like)
 
 ## Comment:
 * Get all comments by post id
-* Add a comment by post id
+* Create a comment for a post based on the post's id
 * Edit a comment
 * Delete comment
 
 ## Reply
-* Get all Replies by comment id
-* Add a Reply by comment id
-* Edit a Reply
-* Delete Reply
+* Get all replies by comment id
+* Create a reply to a comment based on the comment's id
