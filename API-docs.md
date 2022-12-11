@@ -1511,9 +1511,9 @@ Updates and returns an existing like.
 
 ### Get all replies under the comment
 
-Returns all the all replies under the comment.
+Returns all the replies under the comment.
 
-- Require Authentication: false
+- Require Authentication: true
 - Request
 
   - Method: GET
@@ -1580,11 +1580,6 @@ Creates and returns a new reply.
           "reply": "@Abc thank you for your comments"
           "created_at": "2021-11-19 20:39:36",
           "updated_at": "2021-11-19 20:39:36",
-          "Owner": {
-            "id": 1,
-            "username": "JohnSmith",
-            "preview_image": "image url"
-          }
     }
     ```
 
@@ -1634,8 +1629,8 @@ Updates and returns an existing reply.
     ```json
     {
       "id": 1,
-      "comment_id": 1,
       "user_id": 1,
+      "comment_id": 1,
       "reply": "@Abc I love your comment"
       "created_at": "2021-11-19 20:39:36",
       "updated_at": "2021-11-20 20:40:40"
@@ -1709,67 +1704,5 @@ Deletes an existing reply.
     {
       "message": "Reply couldn't be found",
       "statusCode": 404
-    }
-    ```
-
-### Add Query Filters to Get All Posts
-
-Return posts filtered by query parameters.
-
-- Require Authentication: false
-- Request
-
-  - Method: GET
-  - URL: /api/posts
-  - Query Parameters
-    - page: integer, minimum: 0, maximum: 10, default: 0
-    - size: integer, minimum: 0, maximum: 20, default: 20
-    - caption: string, optional
-    - createdAt: string, optional
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-        ```json
-        {
-          "Posts": [
-            {
-              "id": 1,
-              "user_id": 1,
-              "media_id": 1,
-              "caption": "Yesterday",
-              "location": "San Francisco",
-              "created_at": "2021-11-19 20:39:36",
-              "updated_at": "2021-11-19 20:39:36",
-            }
-          ],
-          "page": 2,
-          "size": 25
-        }
-        ```
-
-    <!-- include media? -->
-
-- Error Response: Query parameter validation errors
-
-  - Status Code: 400
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "page": "Page must be greater than or equal to 0",
-        "size": "Size must be greater than or equal to 0",
-        "createdAt": "CreatedAt is invalid"
-      }
     }
     ```
