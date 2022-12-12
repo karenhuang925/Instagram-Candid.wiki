@@ -17,7 +17,10 @@
 
 ## Log in/Sign up Screenshot
 
-https://user-images.githubusercontent.com/76859444/206946002-9fb5ec3c-b015-441f-b78b-77efd346ebbc.mov
+
+https://user-images.githubusercontent.com/76859444/206947393-1cf0bcbd-5dbc-484a-bec5-f3217f268d74.mov
+
+
 
 ## Feed Screenshot
 
