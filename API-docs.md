@@ -306,7 +306,7 @@ Returns all the posts from a user.
 
     ```json
     {
-        "Posts" : [
+        "Posts": [
             {
                  "id": 2,
                  "userId": 2,
@@ -317,7 +317,7 @@ Returns all the posts from a user.
                  "likeStatus": true,
                  "created_at": "2021-11-19 20:39:36",
                  "updated_at": "2021-11-19 20:39:36",
-                 "Likes" : [
+                 "Likes": [
                      {
                         "id": 1,
                         "user_id": 2,
@@ -327,7 +327,7 @@ Returns all the posts from a user.
                         "updated_at": "2021-11-19 20:39:36"
                      }
                  ],
-                 "Media" : [
+                 "Media": [
                      {
                          "id": 1,
                          "user_id": 2,
@@ -365,7 +365,7 @@ Returns all the posts created by the current user.
 
     ```json
     {
-        "Posts" : [
+        "Posts": [
             {
                 "id": 2,
                 "userId": 2,
@@ -376,7 +376,7 @@ Returns all the posts created by the current user.
                 "likeStatus": true,
                 "created_at": "2021-11-19 20:39:36",
                 "updated_at": "2021-11-19 20:39:36",
-                "Likes" : [
+                "Likes": [
                     {
                         "id": 1,
                         "user_id": 2,
@@ -386,7 +386,7 @@ Returns all the posts created by the current user.
                         "updated_at": "2021-11-19 20:39:36"
                     }
                 ],
-                "Media" : [
+                "Media": [
                    {
                        "id": 1,
                        "user_id": 2,
@@ -425,7 +425,7 @@ Returns all the posts of the users that the current user follows.
 
     ```json
     {
-        "Posts" : [
+        "Posts": [
             {
                 "id": 2,
                 "userId": 2,
@@ -436,7 +436,7 @@ Returns all the posts of the users that the current user follows.
                 "likeStatus": true,
                 "created_at": "2021-11-19 20:39:36",
                 "updated_at": "2021-11-19 20:39:36",
-                "Likes" : [
+                "Likes": [
                     {
                         "id": 1,
                         "user_id": 2,
@@ -446,7 +446,7 @@ Returns all the posts of the users that the current user follows.
                         "updated_at": "2021-11-19 20:39:36"
                     }
                 ],
-                "Media" : [
+                "Media": [
                     {
                         "id": 1,
                         "user_id": 2,
@@ -484,35 +484,33 @@ Returns the details of a post specified by its id.
 
     ```json
     {
-        "Posts" : [
+        "id": 2,
+        "userId": 2,
+        "caption": "caption 2",
+        "location": "Dominican Republic",
+        "likes": 2,
+        "comments": 2,
+        "likeStatus": true,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36",
+        "Likes": [
             {
-                "id": 2,
-                "userId": 2,
-                "caption": "caption 2",
-                "location": "Dominican Republic",
-                "likes": 2,
-                "comments": 2,
-                "likeStatus": true,
+                "id": 1,
+                "user_id": 2,
+                "post_id": 2,
+                "like_status": true,
                 "created_at": "2021-11-19 20:39:36",
-                "updated_at": "2021-11-19 20:39:36",
-                "Likes" : [
-                    {
-                        "id": 1,
-                        "user_id": 2,
-                        "post_id": 2,
-                        "like_status": true,
-                        "created_at": "2021-11-19 20:39:36",
-                        "updated_at": "2021-11-19 20:39:36"
-                    }
-                ],
-                "Media" : [
-                    {
-                        "id": 1,
-                        "user_id": 2,
-                        "media_file": "test",
-                        "type": "image"
-                    }
-                ],
+                "updated_at": "2021-11-19 20:39:36"
+            }
+        ],
+        "Media": [
+            {
+                "id": 1,
+                "user_id": 2,
+                "media_file": "test",
+                "type": "image"
+            }
+        ],
                 "Owner": {
                     "id": 2,
                     "username": "John",
