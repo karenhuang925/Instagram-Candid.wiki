@@ -340,7 +340,7 @@ Returns all the posts from a user.
                      "username": "John",
                      "previewImage": "url"
                  }
-            }
+            },
         ]
     }
     ```
@@ -399,7 +399,7 @@ Returns all the posts created by the current user.
                     "username": "John",
                     "previewImage": "url"
                 }
-            }
+            },
         ]
     }
     ```
@@ -459,7 +459,7 @@ Returns all the posts of the users that the current user follows.
                     "username": "John",
                     "previewImage": "url"
                 }
-            }        
+            },        
         ]
     }
     ```
@@ -779,7 +779,7 @@ Returns all the comments that belong to a post specified by id.
                     "username": "John",
                     "preview_image": "url"
                 }
-            }
+            },
         ]
     }
     ```
@@ -923,11 +923,11 @@ Update and return an existing comment.
 
     ```json
     {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "body": "Comment body text is required"
-      }
+        "message": "Validation error",
+        "statusCode": 400,
+        "errors": {
+            "body": "Comment body text is required"
+        }
     }
     ```
 
@@ -988,7 +988,7 @@ Delete an existing comment.
 
 ## FEATURE 3: FOLLOWERS FEATURE
 
-### Get all Followers from an user id
+### Get all Followers from a user id
 
 Returns all Followers for that user
 
@@ -1008,16 +1008,23 @@ Returns all Followers for that user
 
     ```json
     {
-      "Followers": [
-{
-            'id': 2,
-            'user_id': 2,
-            'follows_user_id': 3,
-            'following_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }
-      ]
+        "Followers": [
+            {
+                "id": 2,
+                "user_id": 2,
+                "follows_user_id": 3,
+                "following_status": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36"
+                "Owner": {
+                    "id": 2,
+                    "first_name": "John",
+                    "last_name": "Smith",
+                    "username": "jsmith",
+                    "preview_image": url
+                }
+            },
+        ]
     }
     ```
 
@@ -1055,16 +1062,23 @@ Returns all the user following the specified user.
 
     ```json
     {
-      "Followers": [
-        {
-            'id': 2,
-            'user_id': 2,
-            'follows_user_id': 3,
-            'following_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }
-      ]
+        "Following": [
+            {
+                "id": 2,
+                "user_id": 2,
+                "follows_user_id": 3,
+                "following_status": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36"
+                "Owner": {
+                    "id": 2,
+                    "first_name": "John",
+                    "last_name": "Smith",
+                    "username": "jsmith",
+                    "preview_image": url
+                }
+            },
+        ]
     }
     ```
 
@@ -1102,16 +1116,16 @@ Returns all the follower suggestions for the specified user.
 
     ```json
     {
-      "Followers Suggestion": [
-        {
-            'id': 2,
-            'user_id': 2,
-            'follows_user_id': 3,
-            'following_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"      
-        }
-      ]
+        "Followers Suggestion": [
+            {
+                "id": 2,
+                "user_id": 2,
+                "follows_user_id": 3,
+                "following_status": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36"      
+            }
+        ]
     }
     ```
 
@@ -1124,8 +1138,8 @@ Returns all the follower suggestions for the specified user.
 
     ```json
     {
-      "message": "User couldn't be found",
-      "statusCode": 404
+        "message": "User couldn't be found",
+        "statusCode": 404
     }
     ```
 
@@ -1143,7 +1157,7 @@ Follow a user specified by id.
 
     ```json
     {
-      "follows_user_id": 1
+        "follows_user_id": 1
     }
     ```
 
@@ -1156,12 +1170,12 @@ Follow a user specified by id.
 
     ```json
     {
-            'id': 2,
-            'user_id': 2,
-            'follows_user_id': 3,
-            'following_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36" 
+        'id': 2,
+        'user_id': 2,
+        'follows_user_id': 3,
+        'following_status': true,
+        'created_at': "2021-11-19 20:39:36",
+        'updated_at': "2021-11-19 20:39:36" 
     }
     ```
 
@@ -1174,8 +1188,8 @@ Follow a user specified by id.
 
     ```json
     {
-      "message": "User couldn't be found",
-      "statusCode": 404
+        "message": "User couldn't be found",
+        "statusCode": 404
     }
     ```
 
@@ -1188,8 +1202,8 @@ Follow a user specified by id.
 
     ```json
     {
-      "message": "Current user is already a follower of the user",
-      "statusCode": 400
+        "message": "Current user is already a follower of the user",
+        "statusCode": 400
     }
     ```
 
@@ -1209,7 +1223,7 @@ Change the status of a follower of a user specified by id.
 
     ```json
     {
-      "follows_user_id": 2
+        "follows_user_id": 2
     }
     ```
 
@@ -1222,12 +1236,12 @@ Change the status of a follower of a user specified by id.
 
     ```json
     {
-            'id': 2,
-            'user_id': 2,
-            'follows_user_id': 3,
-            'following_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36" 
+        "id": 2,
+        "user_id": 2,
+        "follows_user_id": 3,
+        "following_status": true,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36" 
     }
     ```
 
@@ -1240,8 +1254,8 @@ Change the status of a follower of a user specified by id.
 
     ```json
     {
-      "message": "User couldn't be found",
-      "statusCode": 404
+        "message": "User couldn't be found",
+        "statusCode": 404
     }
     ```
 
@@ -1254,8 +1268,8 @@ Change the status of a follower of a user specified by id.
 
     ```json
     {
-      "message": "Current user must be the follower to unfollow the user",
-      "statusCode": 403
+        "message": "Current user must be the follower to unfollow the user",
+        "statusCode": 403
     }
     ```
 
@@ -1268,8 +1282,8 @@ Change the status of a follower of a user specified by id.
 
     ```json
     {
-      "message": "Current user is not a follower of the user",
-      "statusCode": 404
+        "message": "Current user is not a follower of the user",
+        "statusCode": 404
     }
     ```
 <a name="Feature4"/>
