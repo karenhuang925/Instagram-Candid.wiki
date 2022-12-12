@@ -301,8 +301,8 @@ Returns all the posts from a user.
   - Body:
 
     ```json
-    {
-      "id": 2,
+>>>{
+>>>>>"id": 2,
         "userId": 2,
         "caption": "caption 2",
         "location": "Dominican Republic",
@@ -1704,3 +1704,4 @@ Deletes an existing reply.
       "statusCode": 404
     }
     ```
+***
