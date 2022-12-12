@@ -2,11 +2,11 @@
 
 - [Feature 0 User](#Feature0)
 - [Feature 1 Post](#Feature1)
-- [Feature 2 Comment](https://github.com/karenhuang925/Instagram-Candid/wiki/API-doc#feature-2-comments-feature)
-- [Feature 3 Follower](https://github.com/karenhuang925/Instagram-Candid/wiki/API-doc#feature-3-followers-feature)
-- [Feature 4 Media](https://github.com/karenhuang925/Instagram-Candid/wiki/API-doc#feature-4-media-feature)
-- [Feature 5 Like](https://github.com/karenhuang925/Instagram-Candid/wiki/API-doc#feature-5-likes-feature)
-- [Feature 6 Reply](https://github.com/karenhuang925/Instagram-Candid/wiki/API-doc#feature-6-replies)
+- [Feature 2 Comment](#Feature2)
+- [Feature 3 Follower](#Feature3)
+- [Feature 4 Media](#Feature4)
+- [Feature 5 Like](#Feature5)
+- [Feature 6 Reply](#Feature6)
 
 <a name="Feature0"/>
 
@@ -282,6 +282,7 @@ Creates a new user, logs them in as the session user, and returns the session us
         }
     }
     ```
+<a name="Feature1"/>
 
 ## FEATURE 1: POSTS FEATURE
 
@@ -809,6 +810,7 @@ Deletes an existing post.
       "statusCode": 404
     }
     ```
+<a name="Feature2"/>
 
 ## FEATURE 2: COMMENTS FEATURE
 
@@ -1050,6 +1052,7 @@ Delete an existing comment.
       "statusCode": 404
     }
     ```
+<a name="Feature3"/>
 
 ## FEATURE 3: FOLLOWERS FEATURE
 
@@ -1337,6 +1340,7 @@ Change the status of a follower of a user specified by id.
       "statusCode": 404
     }
     ```
+<a name="Feature4"/>
 
 ## FEATURE 4: MEDIA FEATURE
 
@@ -1433,6 +1437,7 @@ Deletes existing media.
       "statusCode": 404
     }
     ```
+<a name="Feature5"/>
 
 ## FEATURE 5: LIKES FEATURE
 
