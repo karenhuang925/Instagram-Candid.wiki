@@ -336,6 +336,8 @@ Returns all the posts from a user.
                      "username": "John",
                      "previewImage": "url"
                  }
+            }
+        ]
     }
     ```
 
