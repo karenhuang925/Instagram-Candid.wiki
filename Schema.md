@@ -10,20 +10,10 @@
 | first_name | varchar(50) | not null |
 | last_name | varchar(50) | not null |
 | username | varchar(50) | not null, unique |
-| biography    | varchar(256)    |   |
 | email | varchar(50) | not null, unique|
+| biography    | varchar(256)    |   |
 | hashed_password | varbinary   |   not null |
 | preview_image | varchar(256)| not null |
-|created_at| datetime| now(), not null|
-|updated_at| datetime| now(), not null|
-
-### posts
-|column name    | data type          | constraints  |
-| ------------- |:-------------:| -----:|
-| id    | int | primary key, auto increment|
-| user_id   | int | not null <br /> FK(references: > users.id) |
-| caption   | varchar(256) | |
-| location   | varchar(100) | |
 |created_at| datetime| now(), not null|
 |updated_at| datetime| now(), not null|
 
@@ -37,6 +27,16 @@
 |created_at| datetime| now(), not null|
 |updated_at| datetime| now(), not null|
 
+### posts
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| user_id   | int | not null <br /> FK(references: > users.id) |
+| caption   | varchar(256) | |
+| location   | varchar(100) | |
+|created_at| datetime| now(), not null|
+|updated_at| datetime| now(), not null|
+
 ### media
 |column name    | data type          | constraints  |
 | ------------- |:-------------:| -----:|
@@ -44,7 +44,17 @@
 | user_id    | int | not null <br /> FK(references: > users.id)|
 | post_id    | int | not null <br /> FK(references: > posts.id)|
 | media_file    | varchar(256) | not null|
-| type    | enum | not null|
+| type    | varchar(256) | not null|
+|created_at| datetime| now(), not null|
+|updated_at| datetime| now(), not null|
+
+### like
+|column name    | data type          | constraints  |
+| ------------- |:-------------:| -----:|
+| id    | int | primary key, auto increment|
+| user_id    | int | not null <br /> FK(references: > users.id)|
+| post_id    | int | not null <br /> FK(references: > posts.id)|
+| like_status    | boolean | not null, default true|
 |created_at| datetime| now(), not null|
 |updated_at| datetime| now(), not null|
 
@@ -67,17 +77,3 @@
 | reply    | varchar(256) | not null|
 |created_at| datetime| now(), not null|
 |updated_at| datetime| now(), not null|
-
-### like
-|column name    | data type          | constraints  |
-| ------------- |:-------------:| -----:|
-| id    | int | primary key, auto increment|
-| user_id    | int | not null <br /> FK(references: > users.id)|
-| likeable_id    | int | not null <br /> FK(references: > posts.id) <br /> FK(references: > comments.id) <br /> FK(references: > replies.id)|
-| likeable_type    | varchar(50) | not null|
-| like_status    | boolean | not null, default true|
-|created_at| datetime| now(), not null|
-|updated_at| datetime| now(), not null|
-
-
-
