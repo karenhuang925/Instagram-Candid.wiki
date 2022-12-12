@@ -282,7 +282,7 @@ user's information.
 
 ## FEATURE 1: POSTS FEATURE
 
-### Get all Posts by user id 
+### Get all Posts by User id 
 
 Returns all the posts from a user.
 
@@ -301,37 +301,41 @@ Returns all the posts from a user.
   - Body:
 
     ```json
->>>{
->>>>>"id": 2,
-        "userId": 2,
-        "caption": "caption 2",
-        "location": "Dominican Republic",
-        "likes": 2,
-        "comments": 2,
-        "likeStatus": true,
-        "created_at": "2021-11-19 20:39:36",
-        "updated_at": "2021-11-19 20:39:36",
-        "Likes" : [{
-            'id': 1,
-            'user_id': 2,
-            'post_id': 2,
-            'like_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }],
-        "Media" : [
+    {
+        "Posts" : [
             {
-                "id": 1,
-                "user_id": 2,
-                "media_file": "test",
-                "type": "image"
-            }
-        ],
-        "Owner": {
-            "id": 2,
-            "username": "John",
-            "previewImage": "url"
-        }
+                 "id": 2,
+                 "userId": 2,
+                 "caption": "caption 2",
+                 "location": "Dominican Republic",
+                 "likes": 2,
+                 "comments": 2,
+                 "likeStatus": true,
+                 "created_at": "2021-11-19 20:39:36",
+                 "updated_at": "2021-11-19 20:39:36",
+                 "Likes" : [
+                     {
+                        "id": 1,
+                        "user_id": 2,
+                        "post_id": 2,
+                        "like_status": true,
+                        "created_at": "2021-11-19 20:39:36",
+                        "updated_at": "2021-11-19 20:39:36"
+                     }
+                 ],
+                 "Media" : [
+                     {
+                         "id": 1,
+                         "user_id": 2,
+                         "media_file": "test",
+                         "type": "image"
+                     }
+                 ],
+                 "Owner": {
+                     "id": 2,
+                     "username": "John",
+                     "previewImage": "url"
+                 }
     }
     ```
 
@@ -355,8 +359,8 @@ Returns all the posts of the users that the current user follows.
 
     ```json
     {
-      "Posts": [
-        {
+        "Posts": [
+            {
                 "id": 2,
                 "userId": 2,
                 "caption": "caption 2",
@@ -366,15 +370,17 @@ Returns all the posts of the users that the current user follows.
                 "likeStatus": true,
                 "created_at": "2021-11-19 20:39:36",
                 "updated_at": "2021-11-19 20:39:36",
-                "Likes" : [{
-            'id': 1,
-            'user_id': 2,
-            'post_id': 2,
-            'like_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }],
-                "Media" :[
+                "Likes" : [
+                    {
+                        "id": 1,
+                        "user_id": 2,
+                        "post_id": 2,
+                        "like_status": true,
+                        "created_at": "2021-11-19 20:39:36",
+                        "updated_at": "2021-11-19 20:39:36"
+                    }
+                ],
+                "Media" : [
                     {
                         "id": 1,
                         "user_id": 2,
@@ -382,12 +388,12 @@ Returns all the posts of the users that the current user follows.
                         "type": "image"
                     }
                 ],
-                "Owner": {
-                    "id": 2,
-                    "username": "John",
-                    "previewImage": "url"
+                "Owner" : {
+                        "id": 2,
+                        "username": "John",
+                        "previewImage": "url"
                 }
-            }
+    }
     ```
 
 ### Get all Posts created by the Current User
@@ -410,39 +416,98 @@ Returns all the posts created by the current user.
 
     ```json
     {
-      "Posts": [
-        {
-                "id": 2,
-                "userId": 2,
-                "caption": "caption 2",
-                "location": "Dominican Republic",
-                "likes": 2,
-                "comments": 2,
-                "likeStatus": true,
-                "created_at": "2021-11-19 20:39:36",
-                "updated_at": "2021-11-19 20:39:36",
-                "Likes" : [{
-            'id': 1,
-            'user_id': 2,
-            'post_id': 2,
-            'like_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }],
-                "Media" :[
-                    {
+        "Posts" : [
+            {
+                 "id": 2,
+                 "userId": 2,
+                 "caption": "caption 2",
+                 "location": "Dominican Republic",
+                 "likes": 2,
+                 "comments": 2,
+                 "likeStatus": true,
+                 "created_at": "2021-11-19 20:39:36",
+                 "updated_at": "2021-11-19 20:39:36",
+                 "Likes" : [
+                     {
                         "id": 1,
                         "user_id": 2,
+                        "post_id": 2,
+                        "like_status": true,
+                        "created_at": "2021-11-19 20:39:36",
+                        "updated_at": "2021-11-19 20:39:36"
+                     }
+                 ],
+                 "Media" : [
+                     {
+                         "id": 1,
+                         "user_id": 2,
+                         "media_file": "test",
+                         "type": "image"
+                     }
+                 ],
+                 "Owner": {
+                     "id": 2,
+                     "username": "John",
+                     "previewImage": "url"
+                 }
+    }
+    ```
+
+### Get all Posts of Users Followed by Current User
+
+Returns all the posts of the users that the current user follows.
+
+- Require Authentication: true
+- Request
+
+  - Method: GET
+  - URL: /api/users/current/following/posts
+  - Body: none
+
+- Successful Response
+
+  - Status Code: 200
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+        "Posts" : [
+            {
+                 "id": 2,
+                 "userId": 2,
+                 "caption": "caption 2",
+                 "location": "Dominican Republic",
+                 "likes": 2,
+                 "comments": 2,
+                 "likeStatus": true,
+                 "created_at": "2021-11-19 20:39:36",
+                 "updated_at": "2021-11-19 20:39:36",
+                 "Likes" : [
+                     {
+                         "id": 1,
+                         "user_id": 2,
+                         "post_id": 2,
+                         "like_status": true,
+                         "created_at": "2021-11-19 20:39:36",
+                         "updated_at": "2021-11-19 20:39:36"
+                     }
+                 ],
+                 "Media" : [
+                     {
+                        "id": 1,
+                         "user_id": 2,
                         "media_file": "test",
                         "type": "image"
-                    }
-                ],
-                "Owner": {
-                    "id": 2,
-                    "username": "John",
-                    "previewImage": "url"
-                }
-            }
+                     }
+                 ],
+                 "Owner": {
+                     "id": 2,
+                     "username": "John",
+                     "previewImage": "url"
+                 }
+    }
     ```
 
 ### Get details of a Post from an id
