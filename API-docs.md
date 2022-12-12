@@ -345,65 +345,6 @@ Returns all the posts from a user.
     }
     ```
 
-### Get all Posts of Users Followed by Current User
-
-Returns all the posts of the users that the current user follows.
-
-- Require Authentication: false
-- Request
-
-  - Method: GET
-  - URL: /api/users/current/following/posts
-  - Body: none
-
-- Successful Response
-
-  - Status Code: 200
-  - Headers:
-    - Content-Type: application/json
-  - Body:
-
-    ```json
-    {
-        "Posts": [
-            {
-                "id": 2,
-                "userId": 2,
-                "caption": "caption 2",
-                "location": "Dominican Republic",
-                "likes": 2,
-                "comments": 2,
-                "likeStatus": true,
-                "created_at": "2021-11-19 20:39:36",
-                "updated_at": "2021-11-19 20:39:36",
-                "Likes" : [
-                    {
-                        "id": 1,
-                        "user_id": 2,
-                        "post_id": 2,
-                        "like_status": true,
-                        "created_at": "2021-11-19 20:39:36",
-                        "updated_at": "2021-11-19 20:39:36"
-                    }
-                ],
-                "Media" : [
-                    {
-                        "id": 1,
-                        "user_id": 2,
-                        "media_file": "test",
-                        "type": "image"
-                    }
-                ],
-                "Owner" : {
-                        "id": 2,
-                        "username": "John",
-                        "previewImage": "url"
-                }
-            }
-        ]
-    }
-    ```
-
 ### Get all Posts created by the Current User
 
 Returns all the posts created by the current user.
