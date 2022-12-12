@@ -27,7 +27,7 @@ https://user-images.githubusercontent.com/76859444/206947393-1cf0bcbd-5dbc-484a-
 
 <img width="1792" alt="Screen Shot 2022-12-11 at 7 58 23 PM" src="https://user-images.githubusercontent.com/76859444/206946441-0690b29e-f877-4ebf-9786-2f162051ccbd.png">
 
-##Post Detail Screenshot
+## Post Detail Screenshot
 
 <img width="1792" alt="Screen Shot 2022-12-11 at 8 31 53 PM" src="https://user-images.githubusercontent.com/76859444/206948439-1632a351-2c7e-4efe-a969-3aaf2c4cf4de.png">
 
