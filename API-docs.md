@@ -595,16 +595,16 @@ Creates and returns a new post.
     - Content-Type: application/json
   - Body:
 
-            ```json
-            {
-              "message": "Validation Error",
-              "statusCode": 400,
-              "errors": {
-                "caption": "Caption is required",
-                "location": "Location is required"
-              }
-            }
-            ```
+    ```json
+    {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+           "caption": "Caption is required",
+           "location": "Location is required"
+        }
+    }
+    ```
 
 ### Edit a Post
 
@@ -764,25 +764,25 @@ Returns all the comments that belong to a post specified by id.
     - Content-Type: application/json
   - Body:
 
-        ```json
-        {
-          "Comments": [
+    ```json
+    {
+        "Comments": [
             {
-            "id": 2,
-            "user_id": 2,
-            "comment": "comment 1",
-            "created_at": "2021-11-19 20:39:36",
-            "updated_at": "2021-11-19 20:39:36",
-            "numOfReplies": 2,
-            "Owner": {
                 "id": 2,
-                "username": "John",
-                "preview_image": "url"
+                "user_id": 2,
+                "comment": "comment 1",
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36",
+                "numOfReplies": 2,
+                "Owner": {
+                    "id": 2,
+                    "username": "John",
+                    "preview_image": "url"
+                }
             }
-        }
-          ]
-        }
-        ```
+        ]
+    }
+    ```
 
 - Error response: Couldn't find a Post with the specified id
 
