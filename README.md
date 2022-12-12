@@ -16,7 +16,7 @@
 
 ## About
 
-Our team created a web application inspired by Instagram. The landing page is a login/signup page with animation. It provides a demo user login. After signing in, the user sees a feed of posts from followed users. One can click into posts, like them, comment on them, and reply to comments. On the right, one views suggestions of users to follow, and on the left, a navbar persists throughout navigation of the website. Full CRUD operations include Posts and Comments and partial CRUD operations for likes, following and replies. 
+Our team created a web application inspired by Instagram. The landing page is a login/signup page with animation. It provides a demo user login. After signing in, the user sees a feed of posts from followed users. One can click into posts, like them, comment on them, and reply to comments. On the right, one views suggestions of users to follow, and on the left, a navbar persists throughout navigation of the website. The navbar links to a modal to create posts, the profile page and back to the home feed. One can follow other users under the follow suggestions on the home feed or from the individual profile pages. Full CRUD operations include posts and comments and partial CRUD operations for likes, following and replies. 
 
 ## Log in/Sign up Animation
 
@@ -35,6 +35,8 @@ https://user-images.githubusercontent.com/76859444/206947393-1cf0bcbd-5dbc-484a-
 <img width="1792" alt="Screen Shot 2022-12-11 at 8 34 22 PM" src="https://user-images.githubusercontent.com/76859444/206948660-c7e2e36c-1255-44a1-86a4-3d9d85fbe8ce.png">
 
 ## Setup
+
+
 
 ## Future Features
 
