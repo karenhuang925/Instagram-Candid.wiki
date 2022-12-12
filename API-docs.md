@@ -1592,6 +1592,7 @@ Updates and returns an existing like.
       "statusCode": 404
     }
     ```
+<a name="Feature6"/>
 
 ## FEATURE 6: REPLIES
 
