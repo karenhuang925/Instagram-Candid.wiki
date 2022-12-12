@@ -793,8 +793,8 @@ Returns all the comments that belong to a post specified by id.
 
     ```json
     {
-      "message": "Post not found",
-      "statusCode": 404
+        "message": "Post not found",
+        "statusCode": 404
     }
     ```
 
@@ -813,7 +813,7 @@ Create and return a new comment for a post specified by id.
 
     ```json
     {
-      "comment": "I love this post!"
+        "comment": "I love this post!"
     }
     ```
 
@@ -825,19 +825,19 @@ Create and return a new comment for a post specified by id.
   - Body:
 
     ```json
-            {
+    {
+        "id": 2,
+        "user_id": 2,
+        "comment": "comment 1",
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36",
+        "numOfReplies": 0,
+        "Owner": {
             "id": 2,
-            "user_id": 2,
-            "comment": "comment 1",
-            "created_at": "2021-11-19 20:39:36",
-            "updated_at": "2021-11-19 20:39:36",
-            "numOfReplies": 2,
-            "Owner": {
-                "id": 2,
-                "username": "John",
-                "preview_image": "url"
-            }
+            "username": "John",
+            "preview_image": "url"
         }
+    }
     ```
 
 - Error Response: Body validation errors
@@ -849,11 +849,11 @@ Create and return a new comment for a post specified by id.
 
     ```json
     {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "body": "Comment body text is required"
-      }
+        "message": "Validation error",
+        "statusCode": 400,
+        "errors": {
+            "body": "Comment body text is required"
+        }
     }
     ```
 
@@ -866,8 +866,8 @@ Create and return a new comment for a post specified by id.
 
     ```json
     {
-      "message": "Post not found",
-      "statusCode": 404
+        "message": "Post not found",
+        "statusCode": 404
     }
     ```
 
@@ -887,7 +887,7 @@ Update and return an existing comment.
 
     ```json
     {
-      "body": "I love this post!"
+        "comment": "I love this post!"
     }
     ```
 
@@ -899,19 +899,19 @@ Update and return an existing comment.
   - Body:
 
     ```json
-            {
+    {
+        "id": 2,
+        "user_id": 2,
+        "comment": "comment 1",
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36",
+        "numOfReplies": 2,
+        "Owner": {
             "id": 2,
-            "user_id": 2,
-            "comment": "comment 1",
-            "created_at": "2021-11-19 20:39:36",
-            "updated_at": "2021-11-19 20:39:36",
-            "numOfReplies": 2,
-            "Owner": {
-                "id": 2,
-                "username": "John",
-                "preview_image": "url"
-            }
+            "username": "John",
+            "preview_image": "url"
         }
+    }
     ```
 
 - Error Response: Body validation errors
@@ -940,8 +940,8 @@ Update and return an existing comment.
 
     ```json
     {
-      "message": "Comment couldn't be found",
-      "statusCode": 404
+        "message": "Comment couldn't be found",
+        "statusCode": 404
     }
     ```
 
@@ -966,8 +966,8 @@ Delete an existing comment.
 
     ```json
     {
-      "message": "Successfully deleted",
-      "statusCode": 200
+        "message": "Successfully deleted",
+        "statusCode": 200
     }
     ```
 
@@ -980,8 +980,8 @@ Delete an existing comment.
 
     ```json
     {
-      "message": "Comment couldn't be found",
-      "statusCode": 404
+        "message": "Comment couldn't be found",
+        "statusCode": 404
     }
     ```
 <a name="Feature3"/>
