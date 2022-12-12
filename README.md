@@ -39,8 +39,9 @@ https://user-images.githubusercontent.com/76859444/206947393-1cf0bcbd-5dbc-484a-
 
 ## Future Features
 
-- [ ] Reply CRUD operations
 - [ ] Search
+- [ ] Messaging
+- [ ] Reply CRUD operations
 - [ ] Like comments
 - [ ] Like replies
 
