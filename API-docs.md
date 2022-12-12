@@ -24,8 +24,8 @@ All endpoints that require a current user to be logged in.
 
     ```json
     {
-      "message": "Authentication required",
-      "statusCode": 401
+        "message": "Authentication required",
+        "statusCode": 401
     }
     ```
 
@@ -44,8 +44,8 @@ correct role(s) or permission(s).
 
     ```json
     {
-      "message": "Forbidden",
-      "statusCode": 403
+        "message": "Forbidden",
+        "statusCode": 403
     }
     ```
 
@@ -69,19 +69,22 @@ Returns the information about the current user that is logged in.
 
     ```json
     {
-      "id": 1,
-      "first_name": "John",
-      "last_name": "Smith",
-      "username": "JohnSmith",
-      "email": "john.smith@gmail.com",
-      "biography": "I'm really cool",
-      "preview_image": "url"
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Smith",
+        "username": "JohnSmith",
+        "email": "john.smith@gmail.com",
+        "biography": "I'm really cool",
+        "hashed_password": "",
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36"
+        "preview_image": "url"
     }
     ```
 
 ### Get the User details by user id
 
-Returns the information about the user. 
+Returns the information about a user. 
 
 - Require Authentication: False
 - Request
@@ -98,21 +101,20 @@ Returns the information about the user.
   - Body:
 
     ```json
-        {
-      "id": 1,
-      "first_name": "John",
-      "last_name": "Smith",
-      "username": "JohnSmith",
-      "email": "john.smith@gmail.com",
-      "biography": "I'm really cool",
-      "preview_image": "url"
+    {
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Smith",
+        "username": "JohnSmith",
+        "email": "john.smith@gmail.com",
+        "biography": "I'm really cool",
+        "preview_image": "url"
     }
     ```
 
 ### Log In a User
 
-Logs in a current user with valid credentials and returns the current user's
-information.
+Logs in a valid user with valid credentials and returns the session user information.
 
 - Require Authentication: false
 - Request
@@ -125,8 +127,8 @@ information.
 
     ```json
     {
-      "credential": "john.smith@gmail.com",
-      "password": "secret password"
+        "credential": "john.smith@gmail.com",
+        "password": "secret password"
     }
     ```
 
@@ -139,13 +141,13 @@ information.
 
     ```json
     {
-      "id": 1,
-      "first_name": "John",
-      "last_name": "Smith",
-      "username": "JohnSmith",
-      "email": "john.smith@gmail.com",
-      "biography": "I'm really cool",
-      "preview_image": "url"
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Smith",
+        "username": "JohnSmith",
+        "email": "john.smith@gmail.com",
+        "biography": "I'm really cool",
+        "preview_image": "url"
     }
     ```
 
@@ -158,8 +160,8 @@ information.
 
     ```json
     {
-      "message": "Invalid credential",
-      "statusCode": 401
+        "message": "Invalid credential",
+        "statusCode": 401
     }
     ```
 
@@ -172,19 +174,18 @@ information.
 
     ```json
     {
-      "message": "Validation error",
-      "statusCode": 401,
-      "errors": {
-        "credential": "Email or username is required",
-        "password": "Password is required"
-      }
+        "message": "Validation error",
+        "statusCode": 401,
+        "errors": {
+            "credential": "Email or username is required",
+            "password": "Password is required"
+        }
     }
     ```
 
 ### Sign Up a User
 
-Creates a new user, logs them in as the current user, and returns the current
-user's information.
+Creates a new user, logs them in as the session user, and returns the session user's information.
 
 - Require Authentication: false
 - Request
@@ -197,13 +198,13 @@ user's information.
 
     ```json
     {
-      "id": 1,
-      "first_name": "John",
-      "last_name": "Smith",
-      "username": "JohnSmith",
-      "email": "john.smith@gmail.com",
-      "biography": "I'm really cool",
-      "preview_image": "url"
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Smith",
+        "username": "JohnSmith",
+        "email": "john.smith@gmail.com",
+        "biography": "I'm really cool",
+        "preview_image": "url"
     }
     ```
 
@@ -216,13 +217,13 @@ user's information.
 
     ```json
     {
-      "id": 1,
-      "first_name": "John",
-      "last_name": "Smith",
-      "username": "JohnSmith",
-      "email": "john.smith@gmail.com",
-      "biography": "I'm really cool",
-      "preview_image": "url"
+        "id": 1,
+        "first_name": "John",
+        "last_name": "Smith",
+        "username": "JohnSmith",
+        "email": "john.smith@gmail.com",
+        "biography": "I'm really cool",
+        "preview_image": "url"
     }
     ```
 
@@ -235,11 +236,11 @@ user's information.
 
     ```json
     {
-      "message": "User already exists",
-      "statusCode": 403,
-      "errors": {
-        "email": "User with that email already exists"
-      }
+        "message": "User already exists",
+        "statusCode": 403,
+        "errors": {
+            "email": "User with that email already exists"
+        }
     }
     ```
 
@@ -252,11 +253,11 @@ user's information.
 
     ```json
     {
-      "message": "User already exists",
-      "statusCode": 403,
-      "errors": {
-        "username": "User with that username already exists"
-      }
+        "message": "User already exists",
+        "statusCode": 403,
+        "errors": {
+            "username": "User with that username already exists"
+        }
     }
     ```
 
@@ -269,14 +270,14 @@ user's information.
 
     ```json
     {
-      "message": "Validation error",
-      "statusCode": 400,
-      "errors": {
-        "email": "Invalid email",
-        "username": "Username is required",
-        "first_name": "First Name is required",
-        "last_name": "Last Name is required"
-      }
+        "message": "Validation error",
+        "statusCode": 400,
+        "errors": {
+            "email": "Invalid email",
+            "username": "Username is required",
+            "first_name": "First Name is required",
+            "last_name": "Last Name is required"
+        }
     }
     ```
 
@@ -448,12 +449,12 @@ Returns all the posts created by the current user.
                        "media_file": "test",
                        "type": "image"
                    }
-               ],
-               "Owner": {
-                   "id": 2,
-                   "username": "John",
-                   "previewImage": "url"
-               }
+                ],
+                "Owner": {
+                    "id": 2,
+                    "username": "John",
+                    "previewImage": "url"
+                }
             }
         ]
     }
@@ -482,42 +483,44 @@ Returns all the posts of the users that the current user follows.
     {
         "Posts" : [
             {
-                 "id": 2,
-                 "userId": 2,
-                 "caption": "caption 2",
-                 "location": "Dominican Republic",
-                 "likes": 2,
-                 "comments": 2,
-                 "likeStatus": true,
-                 "created_at": "2021-11-19 20:39:36",
-                 "updated_at": "2021-11-19 20:39:36",
-                 "Likes" : [
-                     {
-                         "id": 1,
-                         "user_id": 2,
-                         "post_id": 2,
-                         "like_status": true,
-                         "created_at": "2021-11-19 20:39:36",
-                         "updated_at": "2021-11-19 20:39:36"
-                     }
-                 ],
-                 "Media" : [
-                     {
+                "id": 2,
+                "userId": 2,
+                "caption": "caption 2",
+                "location": "Dominican Republic",
+                "likes": 2,
+                "comments": 2,
+                "likeStatus": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36",
+                "Likes" : [
+                    {
                         "id": 1,
-                         "user_id": 2,
+                        "user_id": 2,
+                        "post_id": 2,
+                        "like_status": true,
+                        "created_at": "2021-11-19 20:39:36",
+                        "updated_at": "2021-11-19 20:39:36"
+                    }
+                ],
+                "Media" : [
+                    {
+                        "id": 1,
+                        "user_id": 2,
                         "media_file": "test",
                         "type": "image"
-                     }
-                 ],
-                 "Owner": {
-                     "id": 2,
-                     "username": "John",
-                     "previewImage": "url"
-                 }
+                    }
+                ],
+                "Owner": {
+                    "id": 2,
+                    "username": "John",
+                    "previewImage": "url"
+                }
+            }        
+        ]
     }
     ```
 
-### Get details of a Post from an id
+### Get details of a Post from an Id
 
 Returns the details of a post specified by its id.
 
@@ -537,36 +540,42 @@ Returns the details of a post specified by its id.
 
     ```json
     {
-      "id": 2,
-        "userId": 2,
-        "caption": "caption 2",
-        "location": "Dominican Republic",
-        "likes": 2,
-        "comments": 2,
-        "likeStatus": true,
-        "created_at": "2021-11-19 20:39:36",
-        "updated_at": "2021-11-19 20:39:36",
-        "Likes" : [{
-            'id': 1,
-            'user_id': 2,
-            'post_id': 2,
-            'like_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }],
-        "Media" : [
+        "Posts" : [
             {
-                "id": 1,
-                "user_id": 2,
-                "media_file": "test",
-                "type": "image"
-            }
-        ],
-        "Owner": {
-            "id": 2,
-            "username": "John",
-            "previewImage": "url"
-        }
+                "id": 2,
+                "userId": 2,
+                "caption": "caption 2",
+                "location": "Dominican Republic",
+                "likes": 2,
+                "comments": 2,
+                "likeStatus": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36",
+                "Likes" : [
+                    {
+                        "id": 1,
+                        "user_id": 2,
+                        "post_id": 2,
+                        "like_status": true,
+                        "created_at": "2021-11-19 20:39:36",
+                        "updated_at": "2021-11-19 20:39:36"
+                    }
+                ],
+                "Media" : [
+                    {
+                        "id": 1,
+                        "user_id": 2,
+                        "media_file": "test",
+                        "type": "image"
+                    }
+                ],
+                "Owner": {
+                    "id": 2,
+                    "username": "John",
+                    "previewImage": "url"
+                }
+            }        
+        ]
     }
     ```
 
