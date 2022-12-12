@@ -2,7 +2,7 @@
 
 ## Technologies
 
-- Flask-SQLAlchemy
+- Flask
 - React
 - Redux
 - Node
