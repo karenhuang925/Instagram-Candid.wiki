@@ -11,7 +11,7 @@
 
 - [Database Schema](https://github.com/karenhuang925/Instagram-Candid/wiki/Schema)
 - [API Documentation](https://github.com/karenhuang925/Instagram-Candid/wiki/API-docs)
-- [Feature List] (https://github.com/karenhuang925/Instagram-Candid/wiki/Feature-List)
+- [Feature List](https://github.com/karenhuang925/Instagram-Candid/wiki/Feature-List)
 - [Live Site](https://candid-372h.onrender.com/)
 
 ## About
