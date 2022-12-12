@@ -393,6 +393,8 @@ Returns all the posts of the users that the current user follows.
                         "username": "John",
                         "previewImage": "url"
                 }
+            }
+        ]
     }
     ```
 
