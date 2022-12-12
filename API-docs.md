@@ -622,8 +622,8 @@ Updates and returns an existing post.
 
     ```json
     {
-      "caption": "Yesterday",
-      "location": "San Francisco"
+        "caption": "Yesterday",
+        "location": "San Francisco"
     }
     ```
 
@@ -645,22 +645,24 @@ Updates and returns an existing post.
         "likeStatus": true,
         "created_at": "2021-11-19 20:39:36",
         "updated_at": "2021-11-19 20:39:36",
-        "Likes" : [{
-            'id': 1,
-            'user_id': 2,
-            'post_id': 2,
-            'like_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }],
-        "Media" : [
+        "Likes": [
+            {
+                "id": 1,
+                "user_id": 2,
+                "post_id": 2,
+                "like_status": true,
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36"
+            }
+        ],
+        "Media": [
             {
                 "id": 1,
                 "user_id": 2,
                 "media_file": "test",
                 "type": "image"
             }
-                ],
+        ],
         "Owner": {
             "id": 2,
             "username": "John",
@@ -678,12 +680,12 @@ Updates and returns an existing post.
 
     ```json
     {
-      "message": "Validation Error",
-      "statusCode": 400,
-      "errors": {
-        "caption": "Caption is required",
-        "location": "Location is required"
-      }
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+            "caption": "Caption is required",
+            "location": "Location is required"
+        }
     }
     ```
 
@@ -696,8 +698,8 @@ Updates and returns an existing post.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+        "message": "Post couldn't be found",
+        "statusCode": 404
     }
     ```
 
@@ -722,8 +724,8 @@ Deletes an existing post.
 
     ```json
     {
-      "message": "Successfully deleted",
-      "statusCode": 200
+        "message": "Successfully deleted",
+        "statusCode": 200
     }
     ```
 
@@ -736,8 +738,8 @@ Deletes an existing post.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+        "message": "Post couldn't be found",
+        "statusCode": 404
     }
     ```
 <a name="Feature2"/>
