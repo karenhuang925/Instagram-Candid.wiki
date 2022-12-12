@@ -548,8 +548,8 @@ Creates and returns a new post.
 
     ```json
     {
-      "caption": "Time",
-      "location": "New York City"
+        "caption": "Time",
+        "location": "New York City"
     }
     ```
 
@@ -566,19 +566,12 @@ Creates and returns a new post.
         "userId": 2,
         "caption": "caption 2",
         "location": "Dominican Republic",
-        "likes": 2,
-        "comments": 2,
-        "likeStatus": true,
+        "likes": 0,
+        "comments": 0,
+        "likeStatus": false,
         "created_at": "2021-11-19 20:39:36",
         "updated_at": "2021-11-19 20:39:36",
-        "Likes" : [{
-            'id': 1,
-            'user_id': 2,
-            'post_id': 2,
-            'like_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }],
+        "Likes" : [{}],
         "Media" : [
             {
                 "id": 1,
@@ -586,7 +579,7 @@ Creates and returns a new post.
                 "media_file": "test",
                 "type": "image"
             }
-                ],
+        ],
         "Owner": {
             "id": 2,
             "username": "John",
