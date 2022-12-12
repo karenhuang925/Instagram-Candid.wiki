@@ -1306,8 +1306,8 @@ Create and return new media for a post specified by id.
 
     ```json
     {
-      "media_file": "url",
-      "type": "image"
+        "media_file": "url",
+        "type": "image"
     }
     ```
 
@@ -1319,15 +1319,15 @@ Create and return new media for a post specified by id.
   - Body:
 
     ```json
-{
-            'id': 2,
-            'user_id': 2,
-            'post_id': 2,
-            'media_file': "url",
-            'type': "image",
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }
+    {
+        "id": 2,
+        "user_id": 2,
+        "post_id": 2,
+        "media_file": "url",
+        "type": "image",
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36"
+    }
     ```
 
 - Error response: Couldn't find a Post with the specified id
@@ -1339,8 +1339,8 @@ Create and return new media for a post specified by id.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+        "message": "Post couldn't be found",
+        "statusCode": 404
     }
     ```
 
@@ -1365,8 +1365,8 @@ Deletes existing media.
 
     ```json
     {
-      "message": "Successfully deleted",
-      "statusCode": 200
+        "message": "Successfully deleted",
+        "statusCode": 200
     }
     ```
 
@@ -1379,8 +1379,8 @@ Deletes existing media.
 
     ```json
     {
-      "message": "Media couldn't be found",
-      "statusCode": 404
+        "message": "Media couldn't be found",
+        "statusCode": 404
     }
     ```
 <a name="Feature5"/>
@@ -1407,7 +1407,7 @@ Returns all likes for that post
 
     ```json
     {
-      "Likes": [
+        "Likes": [
             {
                 "id": 2,
                 "user_Id": 2,
@@ -1422,8 +1422,8 @@ Returns all likes for that post
                     "last_name": "Smith",
                     "previewImage": "url"
                 }
-            }
-      ]
+            },
+        ]
     }
     ```
 
@@ -1436,8 +1436,8 @@ Returns all likes for that post
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+        "message": "Post couldn't be found",
+        "statusCode": 404
     }
     ```
 
@@ -1464,12 +1464,12 @@ Create and return new likes for a post specified by id.
 
     ```json
     {
-      "id": 1,
-      "user_id": 1,
-      "post_id": 1,
-      "like_status": true,
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-19 20:39:36"
+        "id": 1,
+        "user_id": 1,
+        "post_id": 1,
+        "like_status": true,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36"
     }
     ```
 
@@ -1482,8 +1482,8 @@ Create and return new likes for a post specified by id.
 
     ```json
     {
-      "message": "Post couldn't be found",
-      "statusCode": 404
+        "message": "Post couldn't be found",
+        "statusCode": 404
     }
     ```
 
@@ -1503,7 +1503,7 @@ Updates and returns an existing like.
 
     ```json
     {
-      "like_status": false
+        "like_status": false
     }
     ```
 
@@ -1516,12 +1516,12 @@ Updates and returns an existing like.
 
     ```json
     {
-      "id": 1,
-      "user_id": 1,
-      "post_id": 1,
-      "like_status": false,
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-20 20:00:00"
+        "id": 1,
+        "user_id": 1,
+        "post_id": 1,
+        "like_status": false,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-20 20:00:00"
     }
     ```
 
@@ -1534,8 +1534,8 @@ Updates and returns an existing like.
 
     ```json
     {
-      "message": "Like couldn't be found",
-      "statusCode": 404
+        "message": "Like couldn't be found",
+        "statusCode": 404
     }
     ```
 <a name="Feature6"/>
@@ -1562,21 +1562,21 @@ Returns all the replies under the comment.
 
     ```json
     {
-      "Replies": [
-        {
-          "id": 1,
-          "comment_id": 1,
-          "user_id":1,
-          "reply": "@Abc thank you for your comments"
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36",
-          "Owner": {
-            "id": 1,
-            "username": "JohnSmith",
-            "preview_image": "image url"
-          }
-        }
-      ]
+        "Replies": [
+            {
+                "id": 1,
+                "comment_id": 1,
+                "user_id":1,
+                "reply": "@Abc thank you for your comments"
+                "created_at": "2021-11-19 20:39:36",
+                "updated_at": "2021-11-19 20:39:36",
+                "Owner": {
+                    "id": 1,
+                    "username": "JohnSmith",
+                    "preview_image": "image url"
+                }
+            },
+        ]
     }
     ```
 ### Create a Reply under the comment
@@ -1594,7 +1594,7 @@ Creates and returns a new reply.
 
     ```json
     {
-      "reply": "@Abc thank you for your comments",
+        "reply": "@Abc thank you for your comments",
     }
     ```
 
@@ -1607,12 +1607,12 @@ Creates and returns a new reply.
 
     ```json
     {
-          "id": 1,
-          "comment_id": 1,
-          "user_id":1,
-          "reply": "@Abc thank you for your comments"
-          "created_at": "2021-11-19 20:39:36",
-          "updated_at": "2021-11-19 20:39:36",
+        "id": 1,
+        "comment_id": 1,
+        "user_id":1,
+        "reply": "@Abc thank you for your comments"
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36",
     }
     ```
 
@@ -1623,15 +1623,15 @@ Creates and returns a new reply.
     - Content-Type: application/json
   - Body:
 
-            ```json
-            {
-              "message": "Validation Error",
-              "statusCode": 400,
-              "errors": {
-                "reply": "reply is required",
-              }
-            }
-            ```
+    ```json
+    {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+            "reply": "reply is required",
+        }
+    }
+    ```
 ### Edit a reply
 
 Updates and returns an existing reply.
@@ -1661,12 +1661,12 @@ Updates and returns an existing reply.
 
     ```json
     {
-      "id": 1,
-      "user_id": 1,
-      "comment_id": 1,
-      "reply": "@Abc I love your comment"
-      "created_at": "2021-11-19 20:39:36",
-      "updated_at": "2021-11-20 20:40:40"
+        "id": 1,
+        "user_id": 1,
+        "comment_id": 1,
+        "reply": "@Abc I love your comment"
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-20 20:40:40"
     }
     ```
 
@@ -1678,13 +1678,13 @@ Updates and returns an existing reply.
   - Body:
 
     ```json
-            {
-              "message": "Validation Error",
-              "statusCode": 400,
-              "errors": {
-                "reply": "reply is required",
-              }
-            }
+    {
+        "message": "Validation Error",
+        "statusCode": 400,
+        "errors": {
+            "reply": "reply is required",
+        }
+    }
     ```
 
 - Error response: Couldn't find a reply with the specified id
@@ -1696,8 +1696,8 @@ Updates and returns an existing reply.
 
     ```json
     {
-      "message": "Reply couldn't be found",
-      "statusCode": 404
+        "message": "Reply couldn't be found",
+        "statusCode": 404
     }
     ```
 ### Delete a reply
@@ -1721,8 +1721,8 @@ Deletes an existing reply.
 
     ```json
     {
-      "message": "Successfully deleted",
-      "statusCode": 200
+        "message": "Successfully deleted",
+        "statusCode": 200
     }
     ```
 
@@ -1735,8 +1735,8 @@ Deletes an existing reply.
 
     ```json
     {
-      "message": "Reply couldn't be found",
-      "statusCode": 404
+        "message": "Reply couldn't be found",
+        "statusCode": 404
     }
     ```
 ***
