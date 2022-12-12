@@ -313,14 +313,15 @@ Returns all the posts from a user.
                 "likeStatus": true,
                 "created_at": "2021-11-19 20:39:36",
                 "updated_at": "2021-11-19 20:39:36",
-                "Likes" : [{
-            'id': 1,
-            'user_id': 2,
-            'post_id': 2,
-            'like_status': true,
-            'created_at': "2021-11-19 20:39:36",
-            'updated_at': "2021-11-19 20:39:36"
-        }],
+                "Likes" : [
+                 {
+                    'id': 1,
+                    'user_id': 2,
+                    'post_id': 2,
+                    'like_status': true,
+                    'created_at': "2021-11-19 20:39:36",
+                    'updated_at': "2021-11-19 20:39:36"
+                 }],
                 "Media" :[
                     {
                         "id": 1,
@@ -335,7 +336,7 @@ Returns all the posts from a user.
                     "previewImage": "url"
                 }
             }
-    ```
+  ```
 
 ### Get all Posts of Users Followed by Current User
 
