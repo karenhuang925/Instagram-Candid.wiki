@@ -36,7 +36,21 @@ https://user-images.githubusercontent.com/76859444/206947393-1cf0bcbd-5dbc-484a-
 
 ## Setup
 
+1. Clone the repository
+2. In the root folder, create a .env file as below:
 
+```
+SECRET_KEY=«generate_strong_secret_here»
+DATABASE_URL=sqlite:///dev.db
+```
+
+2. Run "pipenv install --dev -r dev-requirements.txt && pipenv install -r requirements.txt" in the app folder
+3. Run "pipenv shell" in the app folder
+4. Run "flask db upgrade" in the app folder
+5. Run "flask db seed all" in the app folder
+6. Run "flask run" in the app folder
+7. Run "npm install" in the react-app folder
+8. Run "npm start" in the react-app folder
 
 ## Future Features
 
