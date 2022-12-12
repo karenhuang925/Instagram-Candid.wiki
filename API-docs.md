@@ -1021,7 +1021,7 @@ Returns all Followers for that user
                     "first_name": "John",
                     "last_name": "Smith",
                     "username": "jsmith",
-                    "preview_image": url
+                    "preview_image": "url"
                 }
             },
         ]
@@ -1075,7 +1075,7 @@ Returns all the user following the specified user.
                     "first_name": "John",
                     "last_name": "Smith",
                     "username": "jsmith",
-                    "preview_image": url
+                    "preview_image": "url"
                 }
             },
         ]
@@ -1170,12 +1170,12 @@ Follow a user specified by id.
 
     ```json
     {
-        'id': 2,
-        'user_id': 2,
-        'follows_user_id': 3,
-        'following_status': true,
-        'created_at': "2021-11-19 20:39:36",
-        'updated_at': "2021-11-19 20:39:36" 
+        "id": 2,
+        "user_id": 2,
+        "follows_user_id": 3,
+        "following_status": true,
+        "created_at": "2021-11-19 20:39:36",
+        "updated_at": "2021-11-19 20:39:36" 
     }
     ```
 
