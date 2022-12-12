@@ -511,14 +511,12 @@ Returns the details of a post specified by its id.
                 "type": "image"
             }
         ],
-                "Owner": {
-                    "id": 2,
-                    "username": "John",
-                    "previewImage": "url"
-                }
-            }        
-        ]
-    }
+        "Owner": {
+            "id": 2,
+            "username": "John",
+            "previewImage": "url"
+        }
+    }        
     ```
 
 - Error response: Couldn't find a Post with the specified id
